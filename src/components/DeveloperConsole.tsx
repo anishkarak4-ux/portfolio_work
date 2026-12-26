@@ -158,10 +158,11 @@ export const DeveloperConsole: React.FC<DeveloperConsoleProps> = ({ isOpen, onCl
       case 'tensoredge':
         output = (
           <div className="space-y-1 text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
-            <p className="text-cyan-400 font-bold">TensorEdge-Vision: High-Throughput Edge Anomaly Engine</p>
-            <p>• Sub-20ms edge visual defect inspection pipeline using INT8 quantized TFLite.</p>
+            <p className="text-cyan-400 font-bold">TensorEdge-Vision: Edge Anomaly Segmentation Engine</p>
+            <p>• Visual defect inspection with INT8 quantized TFLite models, 3.83x smaller than FP32.</p>
             <p>• Grad-CAM explainable visual heatmaps & dynamic threshold contours.</p>
-            <p>• FastAPI production serving with 18/18 passing PyTests & Docker packaging.</p>
+            <p>• FastAPI serving with a 23-test PyTest suite & Docker packaging.</p>
+            <p className="text-cyan-400 font-mono pt-1">Repo: https://github.com/anishkarak4-ux/tensoredge-vision</p>
           </div>
         );
         break;

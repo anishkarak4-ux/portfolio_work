@@ -43,7 +43,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, onOpenResume }) => {
 
             {/* Sub-headline / Narrative */}
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-              Pre-final year Computer Science student at <span className="text-white font-medium">KIIT (9.24 CGPA)</span>. Specialized in solving massive entity deduplication (<span className="text-brand-400 font-medium">1.73M records</span> resolved at <span className="text-white font-medium">0.805 F0.5</span>), edge-quantized computer vision (<span className="text-brand-accent font-medium">sub-20ms INT8</span>), and production distributed microservices.
+              Pre-final year Computer Science student at <span className="text-white font-medium">KIIT (9.24 CGPA)</span>. Specialized in solving massive entity deduplication (<span className="text-brand-400 font-medium">1.73M records</span> resolved at <span className="text-white font-medium">0.805 F0.5</span>), edge-quantized computer vision (<span className="text-brand-accent font-medium">3.8x smaller INT8 models</span>), and production distributed microservices.
             </p>
 
             {/* Micro Badges */}
@@ -180,7 +180,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, onOpenResume }) => {
                 <div className="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between">
                   <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
                     <CheckCircle2 className="w-3.5 h-3.5 text-brand-400" />
-                    <span>Audited Resume & Repos</span>
+                    <span>Resume & Code Available</span>
                   </div>
                 </div>
 

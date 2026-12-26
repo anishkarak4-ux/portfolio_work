@@ -36,15 +36,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
         : 'bg-transparent py-5'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4">
           
           {/* Logo / Persona */}
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-brand-500/40 bg-slate-900 flex items-center justify-center shadow-md shadow-brand-500/10 group-hover:border-brand-400 transition-colors">
+          <a href="#" className="flex items-center gap-3 group flex-shrink-0">
+            <div className="relative w-10 h-10 flex-shrink-0 rounded-xl overflow-hidden border border-brand-500/40 bg-slate-900 flex items-center justify-center shadow-md shadow-brand-500/10 group-hover:border-brand-400 transition-colors">
               <img 
                 src={PORTFOLIO_DATA.personal.avatarUrl} 
                 alt={PORTFOLIO_DATA.personal.name} 
-                className="w-full h-full object-cover"
+                className="absolute inset-0 w-full h-full object-cover object-top"
                 onError={(e) => {
                   (e.target as HTMLElement).style.display = 'none';
                 }}
@@ -54,26 +54,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-bold text-slate-100 tracking-tight text-lg group-hover:text-brand-400 transition-colors">
+                <span className="font-bold text-slate-100 tracking-tight text-lg whitespace-nowrap group-hover:text-brand-400 transition-colors">
                   {PORTFOLIO_DATA.personal.name}
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20 hidden sm:inline-block">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20 whitespace-nowrap hidden md:inline-block xl:hidden 2xl:inline-block">
                   AI / Systems
                 </span>
               </div>
-              <p className="text-xs text-slate-400 font-mono hidden md:block">
+              <p className="text-xs text-slate-400 font-mono whitespace-nowrap hidden md:block">
                 KIIT CSE • 9.24 CGPA
               </p>
             </div>
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 bg-slate-900/60 border border-slate-800/80 rounded-full px-4 py-1.5 backdrop-blur-md">
+          <nav className="hidden xl:flex items-center gap-1 bg-slate-900/60 border border-slate-800/80 rounded-full px-4 py-1.5 backdrop-blur-md">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-brand-400 hover:bg-slate-800/60 rounded-full transition-all"
+                className="px-3 py-1.5 whitespace-nowrap text-xs font-medium text-slate-300 hover:text-brand-400 hover:bg-slate-800/60 rounded-full transition-all"
               >
                 {link.name}
               </a>
@@ -81,7 +81,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
           </nav>
 
           {/* Quick Actions (Terminal, Resume, Socials) */}
-          <div className="hidden sm:flex items-center gap-2.5">
+          <div className="hidden sm:flex items-center gap-2.5 flex-shrink-0 ml-auto xl:ml-0">
             {/* Terminal Trigger */}
             <button
               onClick={onOpenTerminal}
@@ -125,10 +125,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex xl:hidden items-center gap-2">
             <button
               onClick={onOpenTerminal}
-              className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-brand-400"
+              className="sm:hidden p-2 rounded-lg bg-slate-900 border border-slate-800 text-brand-400"
               title="Terminal"
             >
               <Terminal className="w-4 h-4" />
@@ -136,6 +136,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -146,7 +148,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResume }) 
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0a0e17]/95 border-b border-slate-800 px-4 pt-3 pb-6 mt-2 space-y-3 backdrop-blur-xl">
+        <div className="xl:hidden bg-[#0a0e17]/95 border-b border-slate-800 px-4 pt-3 pb-6 mt-2 space-y-3 backdrop-blur-xl">
           <div className="flex flex-col space-y-1">
             {navLinks.map((link) => (
               <a
