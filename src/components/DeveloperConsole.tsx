@@ -171,9 +171,9 @@ export const DeveloperConsole: React.FC<DeveloperConsoleProps> = ({ isOpen, onCl
         output = (
           <div className="space-y-1 text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
             <p className="text-amber-400 font-bold">KarigarSaathi: Smart India Hackathon (SIH) 2026 Finalist</p>
-            <p>• Core vision microservice in FastAPI using a lightweight ONNX u2netp model, designed for a 512 MB memory limit.</p>
+            <p>• Core vision microservice in FastAPI using a quantized ONNX u2netp model, designed for a 512 MB memory limit.</p>
             <p>• Sarvam AI speech-to-text for Hindi, Bengali, Odia, Telugu and English.</p>
-            <p>• React/TypeScript web app with offline photo uploads, QR Craft Passports & ONDC export.</p>
+            <p>• Offline-first React/TypeScript PWA with tamper-evident QR Craft Passports & ONDC export.</p>
             <p className="text-cyan-400 font-mono pt-1">Repo: https://github.com/anishkarak4-ux/karigarsaathi</p>
           </div>
         );

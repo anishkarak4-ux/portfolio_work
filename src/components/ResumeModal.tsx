@@ -43,9 +43,9 @@ Real-Time Object Tracking & DIP Inspection Suite (Aug. 2026) | Python, OpenCV, Y
 • Five-tab freeze-frame inspection workbench (CLAHE, histograms, edge detection, FFT, segmentation); CSRT tracked all 200 frames of a test video at 35.88 mean FPS.
 
 KarigarSaathi – AI-Driven Artisan Market Linkage (Aug. 2026) | FastAPI, ONNX Runtime, OpenCV, React
-• Engineered core computer-vision microservice in FastAPI using a lightweight ONNX u2netp model & OpenCV CLAHE, designed for a 512 MB memory limit.
+• Engineered core computer-vision microservice in FastAPI using a quantized ONNX u2netp model & OpenCV CLAHE, designed for a 512 MB memory limit.
 • Integrated Sarvam AI speech-to-text for Hindi, Bengali, Odia, Telugu and English into structured bilingual catalog entries.
-• Selected as finalist for Smart India Hackathon (SIH) 2026; connected vision pipeline to a React/TypeScript web app with offline photo uploads, QR Craft Passports & ONDC export.
+• Selected as finalist for Smart India Hackathon (SIH) 2026; connected vision pipeline to an offline-first React/TypeScript PWA with tamper-evident QR Craft Passports & ONDC export.
 
 Wasabi – Autonomous Web Intelligence (June 2026) | Next.js, FastAPI, Python, Groq (Llama 3), Bright Data
 • Scraping real-time market signals via Bright Data proxies and synthesizing executive memos using Llama 3 on Groq LPUs.

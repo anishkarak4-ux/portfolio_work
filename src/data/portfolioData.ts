@@ -134,27 +134,27 @@ export const PORTFOLIO_DATA = {
       subtitle: "Smart India Hackathon (SIH) 2026 Finalist • Team SYNAPSE",
       category: "Computer Vision",
       date: "Aug 2026",
-      summary: "Computer vision and speech AI microservice platform empowering rural Indian artisans with automated craft digitization, multilingual catalog generation, and shareable QR product passports.",
+      summary: "Computer vision and speech AI microservice platform empowering rural Indian artisans with automated craft digitization, multilingual catalog generation, and tamper-evident QR product passports.",
       highlights: [
-        "Engineered the core computer-vision microservice in FastAPI using a lightweight ONNX u2netp model and OpenCV CLAHE for background removal, designed to fit a 512 MB memory limit.",
+        "Engineered the core computer-vision microservice in FastAPI using a quantized ONNX u2netp model, half its original size, and OpenCV CLAHE for background removal, designed to fit a 512 MB memory limit.",
         "Integrated Sarvam AI Indic speech-to-text models with prompt-grounded fact extraction, turning voice descriptions in Hindi, Bengali, Odia, Telugu and English into structured bilingual catalog details.",
-        "Connected the vision service to a React/TypeScript web app with offline photo uploads, QR Craft Passports and ONDC export.",
+        "Connected the vision service to an offline-first React/TypeScript PWA with tamper-evident QR Craft Passports and ONDC export.",
         "Selected as a national finalist for Smart India Hackathon (SIH) 2026 representing KIIT University."
       ],
       metrics: [
         { label: "Memory Target", value: "512 MB" },
         { label: "Voice Languages", value: "4 Indic + English" },
-        { label: "Segmentation", value: "ONNX u2netp" },
+        { label: "Segmentation", value: "Quantized u2netp" },
         { label: "Export Standard", value: "ONDC Schemas" }
       ],
-      tags: ["FastAPI", "ONNX Runtime", "OpenCV", "React", "TypeScript", "Sarvam AI", "ONDC", "IndexedDB"],
+      tags: ["FastAPI", "ONNX Runtime", "OpenCV", "React", "TypeScript", "Sarvam AI", "ONDC", "PWA"],
       githubUrl: "https://github.com/anishkarak4-ux/karigarsaathi",
       featured: true,
       interactiveType: "architecture-view",
       architectureDetails: [
-        "Vision Service: u2netp running on ONNX Runtime for background removal, with CLAHE for lighting correction.",
+        "Quantized Vision Service: Partly INT8-quantized u2netp on ONNX Runtime. Its masks match the original model's with 0.97 mean IoU on 10 test photos.",
         "Voice Pipeline: Recorded voice -> Sarvam speech-to-text -> fact extraction -> catalog entry.",
-        "Craft Passport: A public product page with maker-approved details, shared through a QR code."
+        "Tamper-Evident Passport: A SHA-256 fingerprint of the published details is stored in the QR code, so later edits to the online record are detected."
       ]
     },
     {
@@ -196,14 +196,14 @@ export const PORTFOLIO_DATA = {
       highlights: [
         "Collected web data through Bright Data's search and scraping APIs, with a direct-request fallback for pages.",
         "Used Llama 3 on Groq to turn results into structured briefs, with a rule-based fallback when the model is unavailable.",
-        "Designed an in-memory store in FastAPI that keeps searches, alerts and reports ready for the dashboard.",
-        "Built a responsive Next.js and Tailwind dashboard for company research, alerts and reports."
+        "Designed an in-memory store in FastAPI with a 15-minute search cache, so repeat searches skip the slow web requests.",
+        "Built a responsive Next.js and Tailwind dashboard that updates live over WebSockets."
       ],
       metrics: [
         { label: "Synthesis Engine", value: "Groq LPU (Llama 3)" },
         { label: "Web Data", value: "Bright Data" },
-        { label: "Backend", value: "FastAPI" },
-        { label: "Frontend", value: "Next.js" }
+        { label: "Live Updates", value: "WebSockets" },
+        { label: "Search Cache", value: "15 Minutes" }
       ],
       tags: ["Next.js", "FastAPI", "Python", "Groq LPU", "Llama 3", "Bright Data", "TypeScript", "Tailwind CSS"],
       githubUrl: "https://github.com/anishkarak4-ux/wasabi",
@@ -211,7 +211,7 @@ export const PORTFOLIO_DATA = {
       architectureDetails: [
         "Signal Collection: Bright Data search results and scraped pages about each company.",
         "LLM Synthesis: Llama 3 on Groq turns the collected results into structured briefs.",
-        "State Layer: FastAPI keeps results in memory and serves them to the Next.js client over REST."
+        "State Layer: FastAPI in-memory TTL caching, with WebSockets telling the Next.js client when data changes."
       ]
     },
     {
@@ -252,21 +252,21 @@ export const PORTFOLIO_DATA = {
       highlights: [
         "Built an Express REST API for music search and playlists, with rate limiting and central error handling.",
         "Connected music catalog search, with optional Spotify Web API support.",
-        "Implemented a playback queue with shuffle, repeat and seeking, using HTML5 audio.",
-        "Saved playlists on the server and favorites in local storage."
+        "Routed playback through the browser Web Audio API for a live spectrum display and smooth volume control.",
+        "Implemented a playback queue with shuffle, repeat and seeking, plus playlists saved on the server."
       ],
       metrics: [
         { label: "Backend", value: "Node.js, Express" },
         { label: "Frontend", value: "Plain JavaScript" },
-        { label: "Playback", value: "HTML5 Audio" }
+        { label: "Playback", value: "Web Audio API" }
       ],
-      tags: ["Node.js", "Express", "JavaScript", "REST API", "HTML5", "CSS3", "LocalStorage"],
+      tags: ["Node.js", "Express", "JavaScript", "Web Audio API", "REST API", "HTML5", "CSS3"],
       githubUrl: "https://github.com/anishkarak4-ux/MUSICO",
       featured: false,
       architectureDetails: [
-        "Client: A single-page interface that manages the queue, playback and favorites.",
+        "State: A publish/subscribe event bus connects the player to the interface for track, queue and volume changes.",
         "API: Express routes and controllers for music search and playlists, with rate limiting.",
-        "Storage: Playlists are saved to a JSON file on the server."
+        "Audio Graph: Source -> Gain -> Analyser -> Destination, with a plain audio fallback for hosts that block analysis."
       ]
     },
     {
@@ -321,7 +321,7 @@ export const PORTFOLIO_DATA = {
         { name: "FastAPI", level: "Advanced", tag: "High-Throughput APIs" },
         { name: "OpenCV", level: "Advanced", tag: "Vision Processing / Telemetry" },
         { name: "YOLOv8", level: "Advanced", tag: "Real-Time Object Detection" },
-        { name: "ONNX Runtime", level: "Advanced", tag: "Model Inference" },
+        { name: "ONNX Runtime", level: "Advanced", tag: "Quantized Inference" },
         { name: "TensorFlow / TFLite", level: "Advanced", tag: "Edge Model Deployment" },
         { name: "XGBoost & Scikit-Learn", level: "Expert", tag: "Gradient Boosting & ML" },
         { name: "NumPy & Pandas", level: "Advanced", tag: "High-Dimensional Vectorization" },
@@ -336,7 +336,7 @@ export const PORTFOLIO_DATA = {
         { name: "Next.js", level: "Advanced", tag: "Full-Stack SSR / SSG" },
         { name: "Tailwind CSS", level: "Advanced", tag: "Responsive Design" },
         { name: "Vite", level: "Advanced", tag: "Modern Toolchain" },
-        { name: "Offline-First Web Apps", level: "Advanced", tag: "IndexedDB / Sync" },
+        { name: "PWA & Offline First", level: "Advanced", tag: "Service Workers" },
       ]
     },
     {
