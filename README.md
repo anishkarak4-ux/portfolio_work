@@ -94,7 +94,6 @@ portfolio_work/
 │   └── assets/
 │       ├── ANISH_RESUME.pdf    # Official compiled resume PDF
 │       ├── anish_karak.jpg     # Official professional portrait
-│       ├── signature.jpg       # Digital signature asset
 │       └── tensoredge_heatmaps.png
 ├── src/
 │   ├── components/
@@ -109,7 +108,7 @@ portfolio_work/
 │   │   ├── EducationTimeline.tsx # KIIT & school academic foundation
 │   │   ├── AchievementsSection.tsx # Hackathon, contest & chess honors
 │   │   ├── ContactSection.tsx  # Recruiter outreach form & direct links
-│   │   ├── Footer.tsx          # Footer with signature & metadata
+│   │   ├── Footer.tsx          # Footer with metadata
 │   │   └── SocialIcons.tsx     # Clean SVG social brand icons
 │   ├── data/
 │   │   └── portfolioData.ts    # Single source of truth for portfolio info
