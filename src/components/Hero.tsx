@@ -176,20 +176,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, onOpenResume }) => {
                   </div>
                 </div>
 
-                {/* Verified Signature footer inside card */}
+                {/* Verification footer inside card */}
                 <div className="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between">
                   <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
                     <CheckCircle2 className="w-3.5 h-3.5 text-brand-400" />
                     <span>Audited Resume & Repos</span>
                   </div>
-                  <img
-                    src={PORTFOLIO_DATA.personal.signatureUrl}
-                    alt="Anish Signature"
-                    className="h-7 w-auto object-contain filter invert opacity-75"
-                    onError={(e) => {
-                      (e.target as HTMLElement).style.display = 'none';
-                    }}
-                  />
                 </div>
 
               </div>

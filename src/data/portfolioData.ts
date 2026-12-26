@@ -53,7 +53,6 @@ export const PORTFOLIO_DATA = {
     linkedin: "https://linkedin.com/in/anish-karak-182661336",
     resumeUrl: "./assets/ANISH_RESUME.pdf",
     avatarUrl: "./assets/anish_karak.jpg",
-    signatureUrl: "./assets/signature.jpg",
     statusBadge: "Open for Pre-Final Year Internships (Summer 2027) & Research",
     currentCGPA: "9.24 / 10.0",
     cohort: "B.Tech CSE (2024 – 2028), 3rd Year / 5th Sem",
