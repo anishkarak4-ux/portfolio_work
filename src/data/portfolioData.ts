@@ -10,6 +10,7 @@ export interface Project {
   tags: string[];
   githubUrl: string;
   demoUrl?: string;
+  profileUrl?: string;
   architectureDetails: string[];
   featured: boolean;
   interactiveType?: 'wyvern-simulator' | 'dip-canvas' | 'architecture-view';
@@ -44,7 +45,7 @@ export const PORTFOLIO_DATA = {
     name: "Anish Karak",
     title: "Machine Learning Engineer & Systems Architect",
     roleTagline: "Pre-Final Year CSE @ KIIT | Top 500 Amazon ML Challenge | SIH 2026 Finalist",
-    bio: "Computer Science undergraduate specializing in high-throughput machine learning pipelines, edge computer vision, and scalable distributed backend systems. Experienced in resolving multi-million record entity matching challenges, sub-50ms quantized neural vision microservices, and high-performance algorithms.",
+    bio: "Computer Science undergraduate specializing in high-throughput machine learning pipelines, edge computer vision, and scalable distributed backend systems. Experienced in resolving multi-million record entity matching challenges, quantized edge vision microservices, and data structures and algorithms.",
     location: "Bhubaneswar & Durgapur, India",
     phone: "+91 9832305709",
     email: "anishkarak4@gmail.com",
@@ -64,7 +65,7 @@ export const PORTFOLIO_DATA = {
     { label: "Mean Tracking FPS", value: "35.88", subtitle: "DIP & YOLOv8 Telemetry" },
     { label: "Academic CGPA", value: "9.24", subtitle: "KIIT B.Tech CSE" },
     { label: "Macro F0.5 Score", value: "0.805", subtitle: "Wyvern XGBoost Model" },
-    { label: "Test Suite Coverage", value: "18 / 18", subtitle: "TensorEdge Production Tests" },
+    { label: "Automated Tests", value: "23 / 23", subtitle: "TensorEdge Test Suite" },
   ],
 
   projects: [
@@ -101,30 +102,30 @@ export const PORTFOLIO_DATA = {
     {
       id: "tensoredge",
       title: "TensorEdge-Vision – Edge Anomaly Segmentation Engine",
-      subtitle: "High-Throughput Deep Learning Visual Inspection & Quantized Serving",
+      subtitle: "Deep Learning Visual Inspection & Quantized Serving",
       category: "Computer Vision",
       date: "Oct 2026",
-      summary: "End-to-end edge-deployable deep learning visual defect and anomaly segmentation engine engineered for high-throughput automated industrial quality inspection.",
+      summary: "End-to-end deep learning engine that finds and highlights surface defects for industrial quality inspection, with quantized models for edge devices.",
       highlights: [
-        "Architected a dual-backbone segmentation and anomaly localization architecture trained on high-resolution industrial surface datasets.",
-        "Exported full INT8 post-training quantized TFLite and ONNX models running sub-20ms inferences on resource-constrained edge hardware.",
-        "Integrated Grad-CAM visual heatmaps and dynamic thresholding to deliver explainable spatial defect diagnosis in real time.",
-        "Built a containerized FastAPI serving microservice with 18/18 verified PyTests and automated CI/CD pipeline."
+        "Built a residual autoencoder with spatial attention that localizes defects from reconstruction error, trained on synthetic industrial surfaces.",
+        "Exported FP16 and INT8 TFLite models with post-training quantization, shrinking the model 3.83x (9.45 MB to 2.47 MB).",
+        "Integrated Grad-CAM heatmaps and adjustable thresholds to show where and why a defect was flagged.",
+        "Built a containerized FastAPI serving microservice with a 23-test PyTest suite and automated CI across Python 3.10 to 3.12."
       ],
       metrics: [
-        { label: "Inference Latency", value: "<18ms" },
-        { label: "Edge Quantization", value: "TFLite INT8" },
+        { label: "FP32 CPU Latency", value: "34 ms" },
+        { label: "INT8 Size", value: "3.83x Smaller" },
         { label: "Explainability", value: "Grad-CAM Heatmaps" },
-        { label: "Automated Tests", value: "18 / 18 Passing" }
+        { label: "Automated Tests", value: "23 / 23 Passing" }
       ],
       tags: ["TensorFlow 2.16+", "TFLite INT8", "FastAPI", "OpenCV", "Grad-CAM", "Docker", "PyTest"],
-      githubUrl: "https://github.com/anishkarak4-ux/portfolio_work",
+      githubUrl: "https://github.com/anishkarak4-ux/tensoredge-vision",
       featured: true,
       interactiveType: "architecture-view",
       architectureDetails: [
-        "Edge-First Design: Model optimized with quantization-aware calibration and full INT8 integer arithmetic.",
-        "Explainable AI: Real-time gradient-weighted class activation mapping (Grad-CAM) overlaid directly onto raw video frames.",
-        "Production Serving: Asynchronous FastAPI worker pools with Prometheus-compatible telemetry and Docker packaging."
+        "Edge-First Design: Post-training INT8 quantization calibrated on representative images. INT8 is the smallest model; FP32 and FP16 run faster on CPU.",
+        "Explainable AI: Gradient-weighted class activation mapping (Grad-CAM) compared with reconstruction-error heatmaps.",
+        "Serving: FastAPI with asynchronous request batching, Prometheus-compatible metrics and Docker packaging."
       ]
     },
     {
@@ -215,28 +216,30 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "wellbore-geology",
-      title: "Rogii Wellbore Geology Lithology Classification",
-      subtitle: "Kaggle ML Competition • Subsurface Petrophysical Prediction",
+      title: "Rogii Wellbore Geology Prediction",
+      subtitle: "Kaggle ML Competition • Well-Log Regression Pipeline",
       category: "Applied ML & AI",
       date: "Jul 2026",
-      summary: "Machine learning solution predicting subsurface geological stratigraphy and rock formations from multi-sensor wellbore petrophysical log sequences.",
+      summary: "Regression pipeline that predicts a continuous geological property along horizontal wells from drilling sensor logs, comparing linear and tree-based models.",
       highlights: [
-        "Engineered feature transformations on gamma-ray, resistivity, and sonic logs including rolling statistical windows and gradient differentials.",
-        "Trained gradient boosted ensembles (LightGBM & XGBoost) with stratified well-grouped cross-validation to prevent depth-leakage.",
-        "Evaluated micro/macro F1 across imbalanced lithological classes, achieving robust generalization across unseen geological basins."
+        "Engineered features from gamma-ray, density, porosity and resistivity logs, including depth gradients and rolling statistics over 5 and 15 samples.",
+        "Compared Ridge, Random Forest and LightGBM regressors, scored on RMSE, MAE and R².",
+        "Used GroupKFold cross-validation by well, so no well appears in both training and validation data.",
+        "Included a synthetic well-log generator for testing the pipeline, with an option to run it on real competition data."
       ],
       metrics: [
-        { label: "Cross-Validation", value: "Stratified Well-Group" },
-        { label: "Algorithms", value: "XGBoost, LightGBM" },
-        { label: "Domain", value: "Petrophysical ML" },
-        { label: "Metric", value: "Macro F1" }
+        { label: "Validation", value: "GroupKFold by Well" },
+        { label: "Models", value: "Ridge, RF, LightGBM" },
+        { label: "Task", value: "Regression" },
+        { label: "Metric", value: "RMSE" }
       ],
-      tags: ["Python", "Kaggle", "Scikit-Learn", "LightGBM", "XGBoost", "Pandas", "Feature Engineering"],
+      tags: ["Python", "Kaggle", "Scikit-Learn", "LightGBM", "Pandas", "Feature Engineering"],
       githubUrl: "https://github.com/anishkarak4-ux/wellbore-geology-prediction-kaggle-ml",
       featured: false,
       architectureDetails: [
-        "Log Preprocessing: Median filtering, baseline shift removal, and quantile normalization.",
-        "Ensemble Stacking: Blended probabilities from tree models with depth-sequence Markov smoothing."
+        "Feature Engineering: Log-scaled resistivity, density-neutron porosity difference, depth gradients and per-well rolling statistics.",
+        "Model Comparison: Ridge baseline, Random Forest and LightGBM, falling back to scikit-learn gradient boosting when LightGBM is not installed.",
+        "Validation: GroupKFold splits by well ID, reporting mean RMSE, MAE and R² across folds."
       ]
     },
     {
@@ -266,27 +269,31 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "dsa-journey",
-      title: "Algorithmic Problem Solving & System DSA",
-      subtitle: "CodeSprint 3.0 Top 12 Finalist • Active LeetCode Implementations",
+      title: "DSA Journey – LeetCode Problem Solving",
+      subtitle: "134 LeetCode Problems Solved • CodeSprint 3.0 Top 12 Finalist",
       category: "Systems & Backend",
       date: "Ongoing",
-      summary: "Comprehensive repository of optimized algorithms, data structure designs, and competitive programming solutions spanning graphs, dynamic programming, and trees.",
+      summary: "Ongoing data structures and algorithms practice on LeetCode, mainly in C++, with 134 problems solved as of December 2026.",
       highlights: [
-        "Ranked among the Top 12 finalists in KIIT USC CodeSprint 3.0 coding competition with 100% test case consistency.",
-        "Implemented classical and advanced algorithms in C++ and Python: Dijkstra, Floyd-Warshall, Segment Trees, Trie, Union-Find.",
-        "Maintained rigorous complexity analysis focusing on optimal memory usage and cache-friendly data layouts."
+        "Solved 134 problems: 79 easy, 50 medium and 5 hard, with 133 of them in C++.",
+        "Most practised topics: arrays (67), strings (30), math (28), hash tables (26) and sorting (25).",
+        "Also covers two pointers, stacks, linked lists, binary search, sliding window, trees and dynamic programming.",
+        "Ranked among the Top 12 finalists in the KIIT USC CodeSprint 3.0 coding competition."
       ],
       metrics: [
-        { label: "CodeSprint KIIT", value: "Top 12 Finalist" },
-        { label: "Core Language", value: "C++ / Python" },
-        { label: "Consistency", value: "100% Passes" }
+        { label: "Problems Solved", value: "134" },
+        { label: "Medium + Hard", value: "55" },
+        { label: "Main Language", value: "C++" },
+        { label: "CodeSprint KIIT", value: "Top 12 Finalist" }
       ],
-      tags: ["C++", "Python", "Data Structures", "Algorithms", "Dynamic Programming", "Graph Theory"],
+      tags: ["C++", "Data Structures", "Algorithms", "Arrays", "Hash Tables", "Two Pointers", "LeetCode"],
       githubUrl: "https://github.com/anishkarak4-ux/dsa-journey",
+      profileUrl: "https://leetcode.com/u/sqpfom7byB/",
       featured: false,
       architectureDetails: [
-        "Graph Algorithms: Custom adjacency list representations and bidirectional search routines.",
-        "Tree Structures: Self-balancing AVL logic, Fenwick/Binary Indexed Trees, and lazy propagation."
+        "Core Topics: Arrays, strings, hash tables, sorting, two pointers and sliding window.",
+        "Structures: Stacks, linked lists, queues and trees.",
+        "Techniques: Binary search, recursion, bit manipulation, depth-first search, divide and conquer, and dynamic programming."
       ]
     }
   ] as Project[],
@@ -302,20 +309,20 @@ export const PORTFOLIO_DATA = {
         { name: "SQL (PostgreSQL)", level: "Advanced", tag: "Relational Queries" },
         { name: "JavaScript", level: "Advanced", tag: "Web Applications" },
         { name: "C", level: "Proficient", tag: "Systems Programming" },
-        { name: "HTML5 / CSS3", level: "Expert", tag: "Modern Responsive" },
+        { name: "HTML5 / CSS3", level: "Advanced", tag: "Modern Responsive" },
       ]
     },
     {
       title: "AI, ML & Computer Vision",
       description: "Frameworks and libraries for deep learning, vision models, and tabular intelligence.",
       skills: [
-        { name: "FastAPI", level: "Expert", tag: "High-Throughput APIs" },
-        { name: "OpenCV", level: "Expert", tag: "Vision Processing / Telemetry" },
+        { name: "FastAPI", level: "Advanced", tag: "High-Throughput APIs" },
+        { name: "OpenCV", level: "Advanced", tag: "Vision Processing / Telemetry" },
         { name: "YOLOv8", level: "Advanced", tag: "Real-Time Object Detection" },
         { name: "ONNX Runtime", level: "Advanced", tag: "Quantized Inference" },
         { name: "TensorFlow / TFLite", level: "Advanced", tag: "Edge Model Deployment" },
         { name: "XGBoost & Scikit-Learn", level: "Expert", tag: "Gradient Boosting & ML" },
-        { name: "NumPy & Pandas", level: "Expert", tag: "High-Dimensional Vectorization" },
+        { name: "NumPy & Pandas", level: "Advanced", tag: "High-Dimensional Vectorization" },
         { name: "Entity Resolution", level: "Expert", tag: "Blocking & Pairwise Scoring" },
       ]
     },
@@ -325,7 +332,7 @@ export const PORTFOLIO_DATA = {
       skills: [
         { name: "React", level: "Advanced", tag: "Component Architecture" },
         { name: "Next.js", level: "Advanced", tag: "Full-Stack SSR / SSG" },
-        { name: "Tailwind CSS", level: "Expert", tag: "Responsive Design" },
+        { name: "Tailwind CSS", level: "Advanced", tag: "Responsive Design" },
         { name: "Vite", level: "Advanced", tag: "Modern Toolchain" },
         { name: "PWA & Offline First", level: "Advanced", tag: "Service Workers" },
       ]
@@ -337,7 +344,7 @@ export const PORTFOLIO_DATA = {
         { name: "PostgreSQL", level: "Advanced", tag: "Relational DBMS" },
         { name: "SQLite & SQLAlchemy", level: "Advanced", tag: "ORM & Local Stores" },
         { name: "Docker", level: "Proficient", tag: "Containerized Services" },
-        { name: "Git & GitHub", level: "Expert", tag: "Version Control / Actions" },
+        { name: "Git & GitHub", level: "Advanced", tag: "Version Control / Actions" },
         { name: "Linux / Unix", level: "Advanced", tag: "CLI & Bash Tooling" },
         { name: "Firebase & Cloudinary", level: "Proficient", tag: "Cloud Storage / BaaS" },
         { name: "Postman", level: "Advanced", tag: "API Testing & Specs" },
@@ -347,8 +354,8 @@ export const PORTFOLIO_DATA = {
       title: "Computer Science Fundamentals",
       description: "Theoretical grounding and rigorous computational problem-solving principles.",
       skills: [
-        { name: "Data Structures & Algorithms", level: "Expert", tag: "Graphs / DP / Trees" },
-        { name: "Object-Oriented Programming (OOP)", level: "Expert", tag: "Design Patterns" },
+        { name: "Data Structures & Algorithms", level: "Advanced", tag: "Arrays / Hashing / Sorting" },
+        { name: "Object-Oriented Programming (OOP)", level: "Advanced", tag: "Design Patterns" },
         { name: "Database Management Systems (DBMS)", level: "Advanced", tag: "ACID / Indexing" },
         { name: "Operating Systems (OS)", level: "Advanced", tag: "Processes / Concurrency" },
         { name: "Computer Networks", level: "Advanced", tag: "TCP/IP / HTTP Protocols" },
@@ -431,7 +438,7 @@ export const PORTFOLIO_DATA = {
       title: "Competitor & Solver",
       event: "Kaggle Wellbore Geology & LeetCode",
       year: "Ongoing",
-      description: "Active ML competitor on Kaggle (Rogii Wellbore Lithology challenge) and frequent algorithmic problem solver on LeetCode.",
+      description: "Built a regression pipeline for Kaggle's Rogii Wellbore Geology challenge and solved 134 LeetCode problems as of December 2026, mainly in C++.",
       badge: "Active Competitor",
       iconName: "Activity"
     },

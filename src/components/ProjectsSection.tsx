@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { PORTFOLIO_DATA, Project } from '../data/portfolioData';
-import { Search, Layers, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Search, Layers, Sparkles, CheckCircle2, ExternalLink } from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
 import { ArchitectureModal } from './ArchitectureModal';
 
@@ -187,6 +187,18 @@ export const ProjectsSection: React.FC = () => {
                       </a>
                     )}
                   </div>
+
+                  {project.profileUrl && (
+                    <a
+                      href={project.profileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-accent/10 hover:bg-brand-accent/20 border border-brand-accent/30 text-xs font-mono text-brand-accent transition-colors"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>LeetCode Profile</span>
+                    </a>
+                  )}
 
                   <a
                     href={project.githubUrl}

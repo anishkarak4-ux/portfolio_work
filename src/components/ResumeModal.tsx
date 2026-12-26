@@ -76,7 +76,7 @@ HONORS & ACHIEVEMENTS
             </span>
             <div>
               <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-                Anish Karak — Audited Technical Resume
+                Anish Karak — Technical Resume
               </h2>
               <p className="text-xs text-slate-400 font-mono">
                 B.Tech CSE @ KIIT (9.24 CGPA) • Pre-Final Year (Class of 2028)

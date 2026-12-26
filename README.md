@@ -31,8 +31,8 @@ Anish Karak is a pre-final year Computer Science undergraduate at **Kalinga Inst
 | **Nationwide Competition** | **Top 500** | Amazon ML Challenge 2026 (72-Hour Sprint on Unstop) |
 | **National Hackathon** | **Finalist** | Smart India Hackathon (SIH) 2026 (Team SYNAPSE) |
 | **Mean Tracking FPS** | **35.88 FPS** | [DIP Inspection Suite](https://github.com/anishkarak4-ux/IPA_GIG) (CSRT 100% Tracking Benchmark) |
-| **Edge Anomaly Latency** | **<18 ms** | [TensorEdge-Vision](https://github.com/anishkarak4-ux/portfolio_work) (INT8 Quantized TFLite) |
-| **Production Test Suite** | **18 / 18 Pass** | Automated PyTest Suite with Docker CI/CD |
+| **Edge Model Compression** | **3.83x** | [TensorEdge-Vision](https://github.com/anishkarak4-ux/tensoredge-vision) (INT8 Quantized TFLite) |
+| **Automated Tests** | **23 / 23 Pass** | TensorEdge-Vision PyTest Suite with GitHub Actions CI |
 | **Algorithmic Contest** | **Top 12 Finalist** | USC.KIIT CodeSprint 3.0 (100% Consistency) |
 | **Academic Standing** | **9.24 / 10.0** | KIIT University B.Tech CSE (3rd Year / 5th Semester) |
 
@@ -53,7 +53,7 @@ Available terminal commands:
 - `karigar`: Deep dive into Smart India Hackathon 2026 finalist architecture.
 - `academics`: KIIT university standing & coursework breakdown.
 - `metrics`: Verified benchmark scores.
-- `resume`: Launch audited resume modal & PDF download.
+- `resume`: Launch resume modal & PDF download.
 - `contact`: Direct outreach channels (Email, Phone, WhatsApp, LinkedIn).
 - `clear` / `exit`: Terminal management.
 
@@ -74,7 +74,7 @@ A high-performance HTML5 canvas simulator reproducing the freeze-frame diagnosti
 ### 4. 📐 System Architecture Specifications
 Click **"Architecture Spec"** on any project to inspect detailed multi-stage data pipelines, memory ceilings (e.g. 512MB RAM in KarigarSaathi), quantization trade-offs, and design rationale.
 
-### 5. 📄 Audited Resume Modal
+### 5. 📄 Resume Modal
 View the compiled PDF directly in-browser, download `ANISH_RESUME.pdf`, or copy the clean, ATS-optimized plain text version with one click.
 
 ---
