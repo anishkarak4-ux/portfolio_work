@@ -1,59 +1,33 @@
 import React, { useState, useMemo } from 'react';
-import { Sparkles, ArrowRight, CheckCircle2, XCircle, Sliders, RefreshCw, Cpu, Database } from 'lucide-react';
+import { Cpu, Database } from 'lucide-react';
+
+interface BusinessRecord {
+  name: string;
+  address: string;
+}
 
 interface PresetPair {
-  name: string;
-  recordA: { title: string; brand: string; address: string };
-  recordB: { title: string; brand: string; address: string };
-  isMatch: boolean;
+  recordA: BusinessRecord;
+  recordB: BusinessRecord;
   explanation: string;
 }
 
+// Made-up businesses showing the kinds of noise in the challenge data
 const PRESET_PAIRS: PresetPair[] = [
   {
-    name: "Amazon Product - Multi-Token Noisy Variant",
-    recordA: {
-      title: "Sony WH-1000XM5 Wireless Noise Canceling Headphones - Black",
-      brand: "Sony Electronics",
-      address: "1-7-1 Konan Minato-ku Tokyo 108-0075"
-    },
-    recordB: {
-      title: "SONY WH1000XM5/B Over-Ear Bluetooth Active Noise Cancelling Headset",
-      brand: "Sony Corp",
-      address: "Minato-ku, Tokyo, 108-0075, Japan"
-    },
-    isMatch: true,
-    explanation: "High semantic token overlap, matching model number token 'WH1000XM5', normalized address zip 108-0075, identical brand soundex."
+    recordA: { name: "Sharma Textiles Pvt Ltd", address: "214 MG Road, Pune 411001" },
+    recordB: { name: "Sharma Textile", address: "214, M.G. Rd, Near Clock Tower, Pune 411001" },
+    explanation: "Same business. The name and road are written differently, but the building number and postal code agree."
   },
   {
-    name: "Different Models - High Lexical Confusion",
-    recordA: {
-      title: "Apple iPhone 15 Pro Max 256GB Natural Titanium Unlocked",
-      brand: "Apple Inc.",
-      address: "One Apple Park Way, Cupertino, CA 95014"
-    },
-    recordB: {
-      title: "Apple iPhone 15 Pro 128GB Blue Titanium AT&T Locked",
-      brand: "Apple",
-      address: "1 Infinite Loop, Cupertino, CA 95014"
-    },
-    isMatch: false,
-    explanation: "Token conflict on 'Max' vs non-Max and storage capacity (256GB vs 128GB). Wyvern's gap pruning rejects false match despite shared brand/zip."
+    recordA: { name: "Unity Bank Park Street Branch", address: "122 Park Street, Kolkata 700016" },
+    recordB: { name: "Unity Bank Salt Lake Branch", address: "458 Sector V, Kolkata 700091" },
+    explanation: "Different branches of one bank. The names look alike, but the address numbers do not match."
   },
   {
-    name: "Multilingual Transliteration / Phonetic Match",
-    recordA: {
-      title: "Samsung Galaxy S24 Ultra AI Smartphone 512GB Titanium Gray",
-      brand: "Samsung Electronics Co",
-      address: "129 Samsung-ro, Yeongtong-gu, Suwon-si"
-    },
-    recordB: {
-      title: "SAMSUNG Galaxi S24-Ultra 5G Phone 512-GB Gray Int.",
-      brand: "Samsung Tech",
-      address: "Yeongtong-gu, Suwon-si, Gyeonggi-do 16677"
-    },
-    isMatch: true,
-    explanation: "Soundex / phonetic match handles 'Galaxy' vs 'Galaxi', token prefix matching passes inverted blocking filter Rule 3 & 5."
+    recordA: { name: "Harbor Coffee Roasters Inc", address: "1180 Harbor Avenue Suite 4, Seattle 98126" },
+    recordB: { name: "Harbour Coffee Roasters LLC", address: "1180 Harbor Ave, Seattle WA 98126" },
+    explanation: "Same business with a spelling variation and a different legal suffix. The address numbers agree."
   }
 ];
 
@@ -89,89 +63,72 @@ function tokenJaccard(s1: string, s2: string): number {
   return intersection.size / union.size;
 }
 
-function soundex(s: string): string {
-  const a = s.toLowerCase().split('');
-  const firstLetter = a[0]?.toUpperCase() || 'Z';
-  const codes: Record<string, string> = {
-    b: '1', f: '1', p: '1', v: '1',
-    c: '2', g: '2', j: '2', k: '2', q: '2', s: '2', x: '2', z: '2',
-    d: '3', t: '3',
-    l: '4',
-    m: '5', n: '5',
-    r: '6'
-  };
+const LEGAL_SUFFIXES = new Set(['pvt', 'ltd', 'inc', 'llc', 'corp', 'gmbh', 'sarl', 'limited']);
 
-  const clean = a.map(c => codes[c] || '0');
-  const filtered = [firstLetter];
-  let prev = codes[a[0]] || '0';
+function normalizeName(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]/g, ' ')
+    .split(/\s+/)
+    .filter((t) => t && !LEGAL_SUFFIXES.has(t))
+    .join(' ');
+}
 
-  for (let i = 1; i < clean.length; i++) {
-    const cur = clean[i];
-    if (cur !== '0' && cur !== prev) {
-      filtered.push(cur);
-      prev = cur;
-    } else if (cur === '0') {
-      prev = '0';
-    }
-    if (filtered.length === 4) break;
-  }
-
-  while (filtered.length < 4) filtered.push('0');
-  return filtered.join('');
+// Share of address numbers (3+ digits) found in both records
+function sharedNumberRatio(a: string, b: string): number {
+  const n1 = new Set(a.match(/\d{3,}/g) ?? []);
+  const n2 = new Set(b.match(/\d{3,}/g) ?? []);
+  const union = new Set([...n1, ...n2]);
+  if (union.size === 0) return 0;
+  return [...n1].filter((n) => n2.has(n)).length / union.size;
 }
 
 export const WyvernSimulator: React.FC = () => {
   const [selectedPreset, setSelectedPreset] = useState<number>(0);
-  const [titleA, setTitleA] = useState(PRESET_PAIRS[0].recordA.title);
-  const [titleB, setTitleB] = useState(PRESET_PAIRS[0].recordB.title);
-  const [brandA, setBrandA] = useState(PRESET_PAIRS[0].recordA.brand);
-  const [brandB, setBrandB] = useState(PRESET_PAIRS[0].recordB.brand);
-  const [activeRule, setActiveRule] = useState<string>('Rule 1: Exact Token Overlap');
+  const [nameA, setNameA] = useState(PRESET_PAIRS[0].recordA.name);
+  const [nameB, setNameB] = useState(PRESET_PAIRS[0].recordB.name);
+  const [addressA, setAddressA] = useState(PRESET_PAIRS[0].recordA.address);
+  const [addressB, setAddressB] = useState(PRESET_PAIRS[0].recordB.address);
 
   const loadPreset = (idx: number) => {
     setSelectedPreset(idx);
-    setTitleA(PRESET_PAIRS[idx].recordA.title);
-    setTitleB(PRESET_PAIRS[idx].recordB.title);
-    setBrandA(PRESET_PAIRS[idx].recordA.brand);
-    setBrandB(PRESET_PAIRS[idx].recordB.brand);
+    setNameA(PRESET_PAIRS[idx].recordA.name);
+    setNameB(PRESET_PAIRS[idx].recordB.name);
+    setAddressA(PRESET_PAIRS[idx].recordA.address);
+    setAddressB(PRESET_PAIRS[idx].recordB.address);
   };
+
+  const preset = PRESET_PAIRS[selectedPreset];
+  const isUnedited =
+    nameA === preset.recordA.name &&
+    nameB === preset.recordB.name &&
+    addressA === preset.recordA.address &&
+    addressB === preset.recordB.address;
 
   // Metrics computation
   const metrics = useMemo(() => {
-    const fullA = `${titleA} ${brandA}`;
-    const fullB = `${titleB} ${brandB}`;
+    const a = normalizeName(nameA);
+    const b = normalizeName(nameB);
+    const hasNames = a.length > 0 && b.length > 0;
 
-    const jaccard = tokenJaccard(fullA, fullB);
-    const maxLen = Math.max(fullA.length, fullB.length);
-    const dist = levenshteinDistance(fullA, fullB);
-    const levRatio = maxLen > 0 ? (maxLen - dist) / maxLen : 1;
+    const jaccard = hasNames ? tokenJaccard(a, b) : 0;
+    const maxLen = Math.max(a.length, b.length);
+    const levRatio = hasNames ? (maxLen - levenshteinDistance(a, b)) / maxLen : 0;
+    const firstWordMatch = hasNames && a.split(' ')[0] === b.split(' ')[0];
+    const sharedNumbers = sharedNumberRatio(addressA, addressB);
 
-    const brandSoundexA = soundex(brandA);
-    const brandSoundexB = soundex(brandB);
-    const soundexMatch = brandSoundexA === brandSoundexB;
-
-    // Simulated 1,000-tree XGBoost weighted confidence
-    const confidenceScore = Math.min(
-      0.99,
-      Math.max(
-        0.02,
-        jaccard * 0.45 + levRatio * 0.35 + (soundexMatch ? 0.2 : 0.0)
-      )
-    );
-
-    const isMatch = confidenceScore >= 0.65;
+    // Hand-set weights for this demo. The real project uses a trained XGBoost model.
+    const score = jaccard * 0.15 + levRatio * 0.4 + (firstWordMatch ? 0.05 : 0) + sharedNumbers * 0.4;
 
     return {
       jaccard: (jaccard * 100).toFixed(1),
       levRatio: (levRatio * 100).toFixed(1),
-      levDist: dist,
-      brandSoundexA,
-      brandSoundexB,
-      soundexMatch,
-      confidenceScore: (confidenceScore * 100).toFixed(1),
-      isMatch
+      firstWordMatch,
+      sharedNumbers: (sharedNumbers * 100).toFixed(0),
+      score: (score * 100).toFixed(1),
+      isMatch: score >= 0.65
     };
-  }, [titleA, titleB, brandA, brandB]);
+  }, [nameA, nameB, addressA, addressB]);
 
   return (
     <div className="glass-panel rounded-2xl border border-slate-800 p-6 lg:p-8">
@@ -183,11 +140,11 @@ export const WyvernSimulator: React.FC = () => {
               <Cpu className="w-4 h-4" />
             </span>
             <h3 className="text-xl font-bold text-white tracking-tight">
-              Wyvern Live Entity Resolution Sandbox
+              Wyvern Entity Matching Demo
             </h3>
           </div>
           <p className="text-xs text-slate-400 font-mono mt-1">
-            Simulating 8-Rule Inverted Blocking & 46-Feature Pairwise Scorer (Amazon ML Challenge Benchmark)
+            Simplified browser demo using 4 of the project's 46 matching features
           </p>
         </div>
 
@@ -219,28 +176,25 @@ export const WyvernSimulator: React.FC = () => {
         <div className="bg-slate-950/70 rounded-xl p-4 border border-slate-800/90 space-y-3">
           <div className="flex items-center justify-between text-xs font-mono text-slate-400">
             <span className="text-brand-400 font-semibold">RECORD CANDIDATE A</span>
-            <span>Source: Catalog Stream</span>
+            <span>Business listing</span>
           </div>
           <div>
-            <label className="text-[11px] font-mono text-slate-500 block mb-1">Product Title</label>
+            <label className="text-[11px] font-mono text-slate-500 block mb-1">Business Name</label>
             <input
               type="text"
-              value={titleA}
-              onChange={(e) => setTitleA(e.target.value)}
+              value={nameA}
+              onChange={(e) => setNameA(e.target.value)}
               className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-sm text-slate-200 focus:outline-none focus:border-brand-500/50 font-mono"
             />
           </div>
           <div>
-            <label className="text-[11px] font-mono text-slate-500 block mb-1">Brand / Entity</label>
+            <label className="text-[11px] font-mono text-slate-500 block mb-1">Address</label>
             <input
               type="text"
-              value={brandA}
-              onChange={(e) => setBrandA(e.target.value)}
+              value={addressA}
+              onChange={(e) => setAddressA(e.target.value)}
               className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-sm text-slate-200 focus:outline-none focus:border-brand-500/50 font-mono"
             />
-          </div>
-          <div className="text-[11px] font-mono text-slate-500 flex justify-between">
-            <span>Soundex Code: <span className="text-slate-300 font-semibold">{metrics.brandSoundexA}</span></span>
           </div>
         </div>
 
@@ -248,28 +202,25 @@ export const WyvernSimulator: React.FC = () => {
         <div className="bg-slate-950/70 rounded-xl p-4 border border-slate-800/90 space-y-3">
           <div className="flex items-center justify-between text-xs font-mono text-slate-400">
             <span className="text-cyan-400 font-semibold">RECORD CANDIDATE B</span>
-            <span>Source: Incoming Stream</span>
+            <span>Business listing</span>
           </div>
           <div>
-            <label className="text-[11px] font-mono text-slate-500 block mb-1">Product Title</label>
+            <label className="text-[11px] font-mono text-slate-500 block mb-1">Business Name</label>
             <input
               type="text"
-              value={titleB}
-              onChange={(e) => setTitleB(e.target.value)}
+              value={nameB}
+              onChange={(e) => setNameB(e.target.value)}
               className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-sm text-slate-200 focus:outline-none focus:border-cyan-500/50 font-mono"
             />
           </div>
           <div>
-            <label className="text-[11px] font-mono text-slate-500 block mb-1">Brand / Entity</label>
+            <label className="text-[11px] font-mono text-slate-500 block mb-1">Address</label>
             <input
               type="text"
-              value={brandB}
-              onChange={(e) => setBrandB(e.target.value)}
+              value={addressB}
+              onChange={(e) => setAddressB(e.target.value)}
               className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-sm text-slate-200 focus:outline-none focus:border-cyan-500/50 font-mono"
             />
-          </div>
-          <div className="text-[11px] font-mono text-slate-500 flex justify-between">
-            <span>Soundex Code: <span className="text-slate-300 font-semibold">{metrics.brandSoundexB}</span></span>
           </div>
         </div>
 
@@ -281,21 +232,21 @@ export const WyvernSimulator: React.FC = () => {
         {/* Metric bars */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div className="bg-slate-950/80 p-3 rounded-lg border border-slate-800/80">
-            <span className="text-[11px] font-mono text-slate-400 block">Token Jaccard</span>
+            <span className="text-[11px] font-mono text-slate-400 block">Name Word Overlap</span>
             <span className="text-lg font-bold text-white font-mono">{metrics.jaccard}%</span>
           </div>
           <div className="bg-slate-950/80 p-3 rounded-lg border border-slate-800/80">
-            <span className="text-[11px] font-mono text-slate-400 block">Levenshtein Ratio</span>
+            <span className="text-[11px] font-mono text-slate-400 block">Name Similarity</span>
             <span className="text-lg font-bold text-white font-mono">{metrics.levRatio}%</span>
           </div>
           <div className="bg-slate-950/80 p-3 rounded-lg border border-slate-800/80">
-            <span className="text-[11px] font-mono text-slate-400 block">Edit Distance</span>
-            <span className="text-lg font-bold text-white font-mono">{metrics.levDist} chars</span>
+            <span className="text-[11px] font-mono text-slate-400 block">Shared Address Numbers</span>
+            <span className="text-lg font-bold text-white font-mono">{metrics.sharedNumbers}%</span>
           </div>
           <div className="bg-slate-950/80 p-3 rounded-lg border border-slate-800/80">
-            <span className="text-[11px] font-mono text-slate-400 block">Phonetic Soundex</span>
-            <span className={`text-lg font-bold font-mono ${metrics.soundexMatch ? 'text-emerald-400' : 'text-rose-400'}`}>
-              {metrics.soundexMatch ? 'MATCH' : 'MISMATCH'}
+            <span className="text-[11px] font-mono text-slate-400 block">First Word</span>
+            <span className={`text-lg font-bold font-mono ${metrics.firstWordMatch ? 'text-emerald-400' : 'text-rose-400'}`}>
+              {metrics.firstWordMatch ? 'MATCH' : 'MISMATCH'}
             </span>
           </div>
         </div>
@@ -304,8 +255,8 @@ export const WyvernSimulator: React.FC = () => {
         <div className="pt-2">
           <div className="flex items-center justify-between text-xs font-mono mb-2">
             <span className="text-slate-300 font-semibold flex items-center gap-1.5">
-              <span>XGBoost Confidence Metric:</span>
-              <span className="text-brand-400">{metrics.confidenceScore}%</span>
+              <span>Demo Match Score:</span>
+              <span className="text-brand-400">{metrics.score}%</span>
             </span>
             <span className={`px-2.5 py-0.5 rounded text-[11px] font-bold uppercase ${
               metrics.isMatch 
@@ -323,7 +274,7 @@ export const WyvernSimulator: React.FC = () => {
                   ? 'bg-gradient-to-r from-brand-500 to-emerald-400'
                   : 'bg-gradient-to-r from-rose-500 to-amber-500'
               }`}
-              style={{ width: `${metrics.confidenceScore}%` }}
+              style={{ width: `${metrics.score}%` }}
             />
           </div>
         </div>
@@ -332,7 +283,8 @@ export const WyvernSimulator: React.FC = () => {
         <div className="text-xs text-slate-400 bg-slate-950/40 p-3 rounded-lg border border-slate-800/60 font-mono flex items-start gap-2">
           <Database className="w-4 h-4 text-brand-400 flex-shrink-0 mt-0.5" />
           <span>
-            <strong className="text-slate-200">Production Insight:</strong> In the 72-hour Amazon ML Challenge, Anish processed 336.9M possible candidate pairs by evaluating 8 blocking filters in memory, reducing candidate evaluation overhead by <strong>&gt;99.99%</strong> before feeding pairs to the 1,000-tree model.
+            {isUnedited && <>{preset.explanation} </>}
+            This demo uses hand-set weights. In the 72-hour Amazon ML Challenge, the team's 8 blocking rules narrowed trillions of possible pairs to 336.9M candidates, which a trained 1,000-tree XGBoost model then scored.
           </span>
         </div>
 

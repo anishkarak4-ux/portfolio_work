@@ -205,7 +205,7 @@ export const DIPPlayground: React.FC = () => {
             </h3>
           </div>
           <p className="text-xs text-slate-400 font-mono mt-1">
-            Live Browser Simulation of Anish's 8-Stage Image Processing & CSRT/YOLOv8 Telemetry Pipeline
+            Simplified browser simulation of the project's image processing and object tracking
           </p>
         </div>
 
@@ -243,7 +243,7 @@ export const DIPPlayground: React.FC = () => {
         />
         <div className="absolute top-3 right-3 flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-2.5 py-1 rounded-md text-[11px] font-mono text-emerald-400">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-          <span>REAL-TIME 35.88 FPS</span>
+          <span>CSRT BENCHMARK 35.88 FPS</span>
         </div>
       </div>
 
@@ -284,10 +284,10 @@ export const DIPPlayground: React.FC = () => {
           <div className="text-xs font-mono text-slate-400">Benchmark Result</div>
           <div className="text-sm font-semibold text-white font-mono flex items-center gap-1.5">
             <Crosshair className="w-4 h-4 text-brand-400" />
-            <span>100% Success @ 200 Frames</span>
+            <span>200 of 200 Frames Tracked</span>
           </div>
           <div className="text-[11px] text-slate-500 font-mono">
-            Evaluated on real video telemetry datasets
+            CSRT tracker on one test video
           </div>
         </div>
       </div>

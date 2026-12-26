@@ -43,7 +43,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, onOpenResume }) => {
 
             {/* Sub-headline / Narrative */}
             <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-              Pre-final year Computer Science student at <span className="text-white font-medium">KIIT (9.24 CGPA)</span>. Specialized in solving massive entity deduplication (<span className="text-brand-400 font-medium">1.73M records</span> resolved at <span className="text-white font-medium">0.805 F0.5</span>), edge-quantized computer vision (<span className="text-brand-accent font-medium">3.8x smaller INT8 models</span>), and production distributed microservices.
+              Pre-final year Computer Science student at <span className="text-white font-medium">KIIT (9.24 CGPA)</span>. Specialized in solving massive entity deduplication (<span className="text-brand-400 font-medium">1.73M records</span> resolved at <span className="text-white font-medium">0.805 validation F0.5</span>), edge-quantized computer vision (<span className="text-brand-accent font-medium">3.8x smaller INT8 models</span>), and production distributed microservices.
             </p>
 
             {/* Micro Badges */}
@@ -168,7 +168,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, onOpenResume }) => {
                   </div>
                   <div className="flex justify-between items-center text-slate-300">
                     <span className="text-slate-500">macro_f0.5</span>
-                    <span className="text-cyan-400 font-semibold">0.805 (Top 500)</span>
+                    <span className="text-cyan-400 font-semibold">0.805 validation</span>
                   </div>
                   <div className="flex justify-between items-center text-slate-300">
                     <span className="text-slate-500">hackathon_rank</span>
@@ -193,7 +193,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, onOpenResume }) => {
         {/* Global Metrics Ribbon */}
         <div className="mt-16 pt-10 border-t border-slate-800/80">
           <p className="text-xs font-mono uppercase tracking-wider text-slate-500 text-center mb-6">
-            Key Verified Architectural & Academic Metrics
+            Key Project & Academic Metrics
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {PORTFOLIO_DATA.stats.map((stat, idx) => (

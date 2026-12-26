@@ -46,7 +46,7 @@ export const ProjectsSection: React.FC = () => {
               Featured Engineering Architectures
             </h2>
             <p className="text-sm sm:text-base text-slate-400 mt-2 max-w-2xl">
-              High-throughput machine learning pipelines, edge-quantized computer vision microservices, and distributed algorithmic systems verified with rigorous benchmarks.
+              High-throughput machine learning pipelines, computer vision services, and full-stack applications, with links to the code.
             </p>
           </div>
 

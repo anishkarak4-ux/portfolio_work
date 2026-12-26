@@ -67,10 +67,10 @@ export const AchievementsSection: React.FC = () => {
 
               </div>
 
-              {/* Verified badge footer */}
+              {/* Badge footer */}
               <div className="pt-4 mt-6 border-t border-slate-800/80 flex items-center gap-1.5 text-[11px] font-mono text-slate-500">
                 <CheckCircle2 className="w-3.5 h-3.5 text-brand-500" />
-                <span>Verified Achievement</span>
+                <span>Achievement</span>
               </div>
 
             </div>

@@ -62,9 +62,9 @@ export const PORTFOLIO_DATA = {
   stats: [
     { label: "Entity Records Resolved", value: "1.73M", subtitle: "Amazon ML Challenge" },
     { label: "Search Space Reduction", value: ">99.99%", subtitle: "8-Rule Inverted Blocking" },
-    { label: "Mean Tracking FPS", value: "35.88", subtitle: "DIP & YOLOv8 Telemetry" },
+    { label: "Mean Tracking FPS", value: "35.88", subtitle: "CSRT Tracker Benchmark" },
     { label: "Academic CGPA", value: "9.24", subtitle: "KIIT B.Tech CSE" },
-    { label: "Macro F0.5 Score", value: "0.805", subtitle: "Wyvern XGBoost Model" },
+    { label: "Macro F0.5 Score", value: "0.805", subtitle: "Wyvern Validation Score" },
     { label: "Automated Tests", value: "23 / 23", subtitle: "TensorEdge Test Suite" },
   ],
 
@@ -75,17 +75,17 @@ export const PORTFOLIO_DATA = {
       subtitle: "Amazon ML Challenge 2026 • Top 500 Placement (72-Hour Sprint)",
       category: "Applied ML & AI",
       date: "Sep 2026",
-      summary: "Large-scale entity resolution pipeline built to deduplicate and link 1.73M noisy multi-lingual commercial records across 336.9M candidate pairs under strict memory and execution constraints.",
+      summary: "Large-scale entity resolution pipeline built to deduplicate and link 1.73M noisy multi-lingual commercial records across 336.9M candidate pairs, built by a team of three.",
       highlights: [
-        "Engineered an 8-rule inverted-index blocking engine achieving a >99.99% search space reduction, narrowing 336.9M possible pairs to high-probability candidate sets.",
-        "Engineered 46 dense pairwise similarity features covering lexical token overlap, phonetic Soundex, and address token matching.",
-        "Trained a 1,000-tree XGBoost classifier with dynamic relative-gap pruning, achieving an authoritative 0.805 Macro F0.5 validation score.",
-        "Guaranteed zero data leakage via strict isolated entity-cluster validation partitioning, securing a Top 500 placement among thousands of competing teams on Unstop."
+        "Engineered an 8-rule inverted-index blocking engine achieving a >99.99% search space reduction, narrowing trillions of possible pairs to 336.9M candidates.",
+        "Engineered 46 dense pairwise similarity features covering name similarity, address similarity and shared address numbers.",
+        "Trained a 1,000-tree XGBoost classifier with dynamic relative-gap pruning, scoring 0.805 Macro F0.5 on validation and 0.780 on the public leaderboard.",
+        "Split training and validation data by entity so no entity appears in both, and placed in the Top 500 on Unstop."
       ],
       metrics: [
         { label: "Candidate Pairs", value: "336.9M" },
         { label: "Space Reduction", value: ">99.99%" },
-        { label: "Pairwise Features", value: "46 Dense" },
+        { label: "Leaderboard F0.5", value: "0.780" },
         { label: "Validation F0.5", value: "0.805" }
       ],
       tags: ["Python", "XGBoost", "Scikit-Learn", "Pandas", "Inverted Index", "Entity Resolution", "High-Throughput"],
@@ -93,10 +93,10 @@ export const PORTFOLIO_DATA = {
       featured: true,
       interactiveType: "wyvern-simulator",
       architectureDetails: [
-        "Stage 1: Multi-field text normalization and Unicode NFKD folding across multilingual titles and addresses.",
-        "Stage 2: 8 inverted-index blocking rules spanning exact token, token prefixes, phone numbers, and zip codes.",
-        "Stage 3: 46 dense pairwise metric calculations combining Levenshtein, Jaro-Winkler, Jaccard, Soundex, and length ratios.",
-        "Stage 4: 1,000-tree gradient boosted decision tree with tuned precision-oriented F0.5 objective and relative gap thresholding."
+        "Stage 1: Multi-field text normalization and Unicode NFKC normalization across multilingual titles and addresses.",
+        "Stage 2: 8 inverted-index blocking rules using name tokens, name prefixes and address numbers, applied within each country.",
+        "Stage 3: 46 dense pairwise metric calculations combining Levenshtein, Jaro-Winkler, token Jaccard, address numbers and length ratios.",
+        "Stage 4: 1,000-tree XGBoost classifier, followed by rank and relative-gap pruning tuned for F0.5."
       ]
     },
     {
@@ -134,27 +134,27 @@ export const PORTFOLIO_DATA = {
       subtitle: "Smart India Hackathon (SIH) 2026 Finalist • Team SYNAPSE",
       category: "Computer Vision",
       date: "Aug 2026",
-      summary: "Computer vision and speech AI microservice platform empowering rural Indian artisans with automated craft digitization, multilingual catalog generation, and tamper-proof provenance.",
+      summary: "Computer vision and speech AI microservice platform empowering rural Indian artisans with automated craft digitization, multilingual catalog generation, and shareable QR product passports.",
       highlights: [
-        "Engineered the core computer-vision microservice in FastAPI using ONNX-quantized u2netp and OpenCV CLAHE, providing automated background segmentation under a strict 512MB RAM constraint.",
-        "Integrated Sarvam AI Indic speech-to-text models with prompt-grounded fact extraction, transforming regional voice descriptions across 5 Indic languages into structured bilingual catalog attributes.",
-        "Architected an offline-first React/TypeScript PWA with tamper-proof QR Craft Passports and standardized ONDC export schemas.",
+        "Engineered the core computer-vision microservice in FastAPI using a lightweight ONNX u2netp model and OpenCV CLAHE for background removal, designed to fit a 512 MB memory limit.",
+        "Integrated Sarvam AI Indic speech-to-text models with prompt-grounded fact extraction, turning voice descriptions in Hindi, Bengali, Odia, Telugu and English into structured bilingual catalog details.",
+        "Connected the vision service to a React/TypeScript web app with offline photo uploads, QR Craft Passports and ONDC export.",
         "Selected as a national finalist for Smart India Hackathon (SIH) 2026 representing KIIT University."
       ],
       metrics: [
-        { label: "RAM Ceiling", value: "<512 MB" },
-        { label: "Indic Languages", value: "5 Supported" },
+        { label: "Memory Target", value: "512 MB" },
+        { label: "Voice Languages", value: "4 Indic + English" },
         { label: "Segmentation", value: "ONNX u2netp" },
         { label: "Export Standard", value: "ONDC Schemas" }
       ],
-      tags: ["FastAPI", "ONNX Runtime", "OpenCV", "React", "TypeScript", "Sarvam AI", "ONDC", "PWA"],
+      tags: ["FastAPI", "ONNX Runtime", "OpenCV", "React", "TypeScript", "Sarvam AI", "ONDC", "IndexedDB"],
       githubUrl: "https://github.com/anishkarak4-ux/karigarsaathi",
       featured: true,
       interactiveType: "architecture-view",
       architectureDetails: [
-        "Quantized Vision Core: Stripped u2netp weights running ONNX Runtime CPU with CLAHE pre-processing.",
-        "Multilingual Audio Pipeline: Streaming regional Indic voice capture -> Sarvam ASR -> Schema extraction.",
-        "Decentralized Provenance: Tamper-proof craft passport generation encoded into verifiable QR tokens."
+        "Vision Service: u2netp running on ONNX Runtime for background removal, with CLAHE for lighting correction.",
+        "Voice Pipeline: Recorded voice -> Sarvam speech-to-text -> fact extraction -> catalog entry.",
+        "Craft Passport: A public product page with maker-approved details, shared through a QR code."
       ]
     },
     {
@@ -163,27 +163,27 @@ export const PORTFOLIO_DATA = {
       subtitle: "Digital Image Processing Benchmarking & Freeze-Frame Diagnostics",
       category: "Computer Vision",
       date: "Aug 2026",
-      summary: "Comprehensive computer vision system benchmarking classical correlation filters against modern deep learning trackers, paired with an interactive 8-stage image processing diagnostic canvas.",
+      summary: "Computer vision project built by a team of four. It tracks an object in live video and lets you freeze a frame to analyse it with image processing tools.",
       highlights: [
-        "Architected a modular tracking system benchmarking classical filters (CSRT, KCF, MOSSE) against YOLOv8n with BoT-SORT and ByteTrack.",
-        "Engineered target ROI selection, real-time spatial trajectory telemetry, and automatic template-matching recovery upon occlusion.",
-        "Engineered a freeze-frame diagnostic canvas executing 8-stage image processing: CLAHE, 256-bin histograms, Sobel/Laplacian spatial gradients, and morphological kernels.",
-        "Benchmarked CSRT across 200 high-noise frames with 100% tracking success at 35.88 mean FPS."
+        "Worked in a team of four on a system comparing classical trackers (CSRT, KCF, MOSSE) with YOLOv8n using BoT-SORT and ByteTrack.",
+        "Contributed the spatial transformation, contour geometry and Haralick texture analysis modules.",
+        "The inspection workbench has five tabs, covering CLAHE, histograms, edge detection, FFT filtering, segmentation and shape measurements.",
+        "CSRT tracked all 200 frames of a test video at 35.88 mean FPS."
       ],
       metrics: [
-        { label: "Tracking Success", value: "100%" },
-        { label: "Mean Processing", value: "35.88 FPS" },
-        { label: "Filter Stages", value: "8-Stage Pipeline" },
-        { label: "Tracking Algorithms", value: "CSRT, KCF, YOLOv8" }
+        { label: "Test Video", value: "200 Frames" },
+        { label: "CSRT Speed", value: "35.88 FPS" },
+        { label: "Inspection Tabs", value: "5" },
+        { label: "Trackers", value: "CSRT, KCF, YOLOv8" }
       ],
       tags: ["Python", "OpenCV", "YOLOv8", "NumPy", "BoT-SORT", "ByteTrack", "Digital Image Processing"],
       githubUrl: "https://github.com/anishkarak4-ux/IPA_GIG",
       featured: true,
       interactiveType: "dip-canvas",
       architectureDetails: [
-        "Telemetry Loop: Multi-threaded frame grabber with OpenCV highgui HUD displaying coordinate history.",
-        "Occlusion Handling: Normalized Cross-Correlation (NCC) template fallback when confidence drops below 0.35.",
-        "Diagnostic Canvas: Modular matrix operations executing CLAHE, adaptive thresholding, and gradient maps."
+        "Tracking Loop: Classical and YOLOv8 trackers share one display showing the object's path, speed and distance.",
+        "Recovery: Template matching with normalized cross-correlation (NCC) searches for the object after a classical tracker loses it.",
+        "Inspection Workbench: Freezes a frame and runs the image processing modules on the tracked region."
       ]
     },
     {
@@ -194,24 +194,24 @@ export const PORTFOLIO_DATA = {
       date: "Jun 2026",
       summary: "Enterprise competitive intelligence platform that autonomously ingests live web market signals and synthesizes executive briefs using Llama 3 on Groq LPUs.",
       highlights: [
-        "Built automated real-time web scrapers leveraging Bright Data proxies to aggregate competitive market intelligence.",
-        "Integrated Groq LPUs running Llama 3 for sub-second structured summarization and competitive delta reports.",
-        "Designed an in-memory caching and state synchronization store in FastAPI, decoupling real-time UI dashboards from scraping latency.",
-        "Engineered a responsive Next.js/Tailwind analytics frontend with real-time insight streaming."
+        "Collected web data through Bright Data's search and scraping APIs, with a direct-request fallback for pages.",
+        "Used Llama 3 on Groq to turn results into structured briefs, with a rule-based fallback when the model is unavailable.",
+        "Designed an in-memory store in FastAPI that keeps searches, alerts and reports ready for the dashboard.",
+        "Built a responsive Next.js and Tailwind dashboard for company research, alerts and reports."
       ],
       metrics: [
         { label: "Synthesis Engine", value: "Groq LPU (Llama 3)" },
-        { label: "Scraping Throughput", value: "Distributed Proxies" },
-        { label: "API Response", value: "Sub-Second" },
-        { label: "Architecture", value: "Decoupled Async" }
+        { label: "Web Data", value: "Bright Data" },
+        { label: "Backend", value: "FastAPI" },
+        { label: "Frontend", value: "Next.js" }
       ],
       tags: ["Next.js", "FastAPI", "Python", "Groq LPU", "Llama 3", "Bright Data", "TypeScript", "Tailwind CSS"],
       githubUrl: "https://github.com/anishkarak4-ux/wasabi",
       featured: false,
       architectureDetails: [
-        "Signal Ingestion: Distributed web worker jobs capturing competitor pricing, releases, and changelogs.",
-        "LLM Synthesis: Prompt-engineered Llama 3 pipeline generating structured markdown intelligence memos.",
-        "State Layer: FastAPI in-memory TTL caching with WebSockets pushing updates to the Next.js client."
+        "Signal Collection: Bright Data search results and scraped pages about each company.",
+        "LLM Synthesis: Llama 3 on Groq turns the collected results into structured briefs.",
+        "State Layer: FastAPI keeps results in memory and serves them to the Next.js client over REST."
       ]
     },
     {
@@ -244,27 +244,29 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "musico",
-      title: "MUSICO – Modern Web Audio Player Architecture",
-      subtitle: "Spotube-Inspired Frontend Engineering & Web Audio Synthesis",
+      title: "MUSICO – Full-Stack Music Player",
+      subtitle: "Node.js & Express Backend • Spotube-Inspired Interface",
       category: "Full Stack",
-      date: "May 2026",
-      summary: "Modern web music player delivering a Spotify/Spotube-inspired dark aesthetic, playlist state synchronization, and low-latency audio manipulation.",
+      date: "Jul 2026",
+      summary: "Music discovery app with live track search, audio previews, saved playlists and an Up Next queue, built with plain JavaScript and an Express API.",
       highlights: [
-        "Designed a glassmorphic, responsive interface with customized CSS custom properties and silky smooth transitions.",
-        "Implemented custom audio playback queue controllers with shuffle, repeat, and persistent local storage state.",
-        "Hooked into the browser Web Audio API for dynamic spectrum rendering and playback gain control."
+        "Built an Express REST API for music search and playlists, with rate limiting and central error handling.",
+        "Connected music catalog search, with optional Spotify Web API support.",
+        "Implemented a playback queue with shuffle, repeat and seeking, using HTML5 audio.",
+        "Saved playlists on the server and favorites in local storage."
       ],
       metrics: [
-        { label: "Performance", value: "60 FPS UI" },
-        { label: "Web Audio", value: "Low-Latency" },
-        { label: "Theme", value: "Dark Glassmorphic" }
+        { label: "Backend", value: "Node.js, Express" },
+        { label: "Frontend", value: "Plain JavaScript" },
+        { label: "Playback", value: "HTML5 Audio" }
       ],
-      tags: ["HTML5", "CSS3", "JavaScript", "Web Audio API", "LocalStorage", "Responsive UI"],
+      tags: ["Node.js", "Express", "JavaScript", "REST API", "HTML5", "CSS3", "LocalStorage"],
       githubUrl: "https://github.com/anishkarak4-ux/MUSICO",
       featured: false,
       architectureDetails: [
-        "State Engine: Event-driven pub/sub bus managing track changes, queue mutations, and volume curves.",
-        "Audio Node Graph: SourceNode -> GainNode -> AnalyserNode -> Destination."
+        "Client: A single-page interface that manages the queue, playback and favorites.",
+        "API: Express routes and controllers for music search and playlists, with rate limiting.",
+        "Storage: Playlists are saved to a JSON file on the server."
       ]
     },
     {
@@ -319,7 +321,7 @@ export const PORTFOLIO_DATA = {
         { name: "FastAPI", level: "Advanced", tag: "High-Throughput APIs" },
         { name: "OpenCV", level: "Advanced", tag: "Vision Processing / Telemetry" },
         { name: "YOLOv8", level: "Advanced", tag: "Real-Time Object Detection" },
-        { name: "ONNX Runtime", level: "Advanced", tag: "Quantized Inference" },
+        { name: "ONNX Runtime", level: "Advanced", tag: "Model Inference" },
         { name: "TensorFlow / TFLite", level: "Advanced", tag: "Edge Model Deployment" },
         { name: "XGBoost & Scikit-Learn", level: "Expert", tag: "Gradient Boosting & ML" },
         { name: "NumPy & Pandas", level: "Advanced", tag: "High-Dimensional Vectorization" },
@@ -334,7 +336,7 @@ export const PORTFOLIO_DATA = {
         { name: "Next.js", level: "Advanced", tag: "Full-Stack SSR / SSG" },
         { name: "Tailwind CSS", level: "Advanced", tag: "Responsive Design" },
         { name: "Vite", level: "Advanced", tag: "Modern Toolchain" },
-        { name: "PWA & Offline First", level: "Advanced", tag: "Service Workers" },
+        { name: "Offline-First Web Apps", level: "Advanced", tag: "IndexedDB / Sync" },
       ]
     },
     {
@@ -414,7 +416,7 @@ export const PORTFOLIO_DATA = {
       title: "Finalist Selection",
       event: "Smart India Hackathon (SIH) 2026",
       year: "2026",
-      description: "Selected as national finalist representing KIIT University with KarigarSaathi (Team SYNAPSE). Engineered a low-memory (512MB RAM) ONNX vision microservice and Sarvam AI Indic voice cataloging engine.",
+      description: "Selected as national finalist representing KIIT University with KarigarSaathi (Team SYNAPSE). Built a low-memory ONNX vision microservice and Sarvam AI Indic voice cataloging engine.",
       badge: "SIH Finalist",
       iconName: "Zap"
     },
@@ -430,7 +432,7 @@ export const PORTFOLIO_DATA = {
       title: "Hackathon Participant",
       event: "LabAI Hackathon 2026",
       year: "2026",
-      description: "Co-built Wasabi, an autonomous real-time market intelligence engine using Bright Data web proxies and Groq LPUs running Llama 3 with sub-second executive memo synthesis.",
+      description: "Co-built Wasabi, an autonomous real-time market intelligence engine using Bright Data web proxies and Groq LPUs running Llama 3.",
       badge: "LabAI Participant",
       iconName: "Brain"
     },

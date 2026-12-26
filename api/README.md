@@ -6,7 +6,7 @@ FastAPI backend service powering telemetry, contact pipeline validation, and rea
 
 - `GET /api/health` — Verifies service health, active version, and core benchmark metrics.
 - `POST /api/contact` — Validates recruiter contact submissions and dispatches notifications.
-- `POST /api/wyvern/score` — Real-time entity matching calculation (Levenshtein distance, token Jaccard similarity, and XGBoost confidence score).
+- `POST /api/wyvern/score` — Real-time entity matching calculation (Levenshtein distance, token Jaccard similarity, and a simplified match score).
 
 ## Setup & Running Locally
 
