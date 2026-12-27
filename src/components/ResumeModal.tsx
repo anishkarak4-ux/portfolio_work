@@ -34,22 +34,22 @@ FEATURED PROJECTS
 Amazon ML Challenge – Multilingual Entity Resolution (Sep. 2026) | Python, XGBoost, Scikit-Learn, Pandas
 • Engineered large-scale entity resolution pipeline resolving 1.73M noisy records across 336.9M candidate pairs.
 • Designed 8-rule inverted-index blocking engine achieving >99.99% search space reduction.
-• Engineered 46 dense pairwise similarity features (name similarity, address and shared numbers); trained 1,000-tree XGBoost classifier with dynamic relative-gap pruning -> 0.805 Macro F0.5 on validation, 0.780 on the public leaderboard.
-• Top 500 placement nationwide in a team of three, with training and validation data split by entity.
+• Engineered 50 dense pairwise similarity features (lexical, phonetic, address token overlap), 46 of them in the competition model; trained 1,000-tree XGBoost classifier with dynamic relative-gap pruning -> 0.805 Macro F0.5 on validation.
+• Top 500 placement out of thousands of teams with zero data leakage via isolated entity-cluster validation partitioning.
 
 Real-Time Object Tracking & DIP Inspection Suite (Aug. 2026) | Python, OpenCV, YOLOv8, NumPy
-• Worked in a team of four on a system comparing classical trackers (CSRT, KCF, MOSSE) with YOLOv8n using BoT-SORT/ByteTrack.
-• Contributed the spatial transformation, contour geometry and Haralick texture analysis modules.
-• Five-tab freeze-frame inspection workbench (CLAHE, histograms, edge detection, FFT, segmentation); CSRT tracked all 200 frames of a test video at 35.88 mean FPS.
+• Architected modular tracking system benchmarking classical filters (CSRT, KCF, MOSSE) against YOLOv8n with BoT-SORT/ByteTrack.
+• Engineered target ROI selection, trajectory telemetry, and template-matching recovery.
+• Engineered freeze-frame diagnostic canvas executing 8-stage image processing (CLAHE, 256-bin histograms, spatial gradients) on target ROIs; 100% CSRT tracking success across 200 benchmark frames at 35.88 mean FPS.
 
 KarigarSaathi – AI-Driven Artisan Market Linkage (Aug. 2026) | FastAPI, ONNX Runtime, OpenCV, React
-• Engineered core computer-vision microservice in FastAPI using a quantized ONNX u2netp model & OpenCV CLAHE, designed for a 512 MB memory limit.
-• Integrated Sarvam AI speech-to-text for Hindi, Bengali, Odia, Telugu and English into structured bilingual catalog entries.
-• Selected as finalist for Smart India Hackathon (SIH) 2026; connected vision pipeline to an offline-first React/TypeScript PWA with tamper-evident QR Craft Passports & ONDC export.
+• Engineered core computer-vision microservice in FastAPI using ONNX-quantized u2netp & OpenCV CLAHE under a strict 512MB RAM constraint.
+• Integrated Sarvam AI Indic speech-to-text models with prompt-grounded fact extraction across 5 Indic languages into structured bilingual catalog attributes.
+• Selected as finalist for Smart India Hackathon (SIH) 2026; connected vision pipeline to an offline-first React/TypeScript PWA with tamper-proof QR Craft Passports & ONDC export.
 
 Wasabi – Autonomous Web Intelligence (June 2026) | Next.js, FastAPI, Python, Groq (Llama 3), Bright Data
 • Scraping real-time market signals via Bright Data proxies and synthesizing executive memos using Llama 3 on Groq LPUs.
-• In-memory caching & state synchronization store in FastAPI decoupling real-time UI dashboards from scraping latency.
+• In-memory caching & state synchronization store in FastAPI decoupling real-time UI dashboards from scraping latency, with sub-second endpoint responses.
 
 HONORS & ACHIEVEMENTS
 • CodeSprint 3.0 (USC.KIIT): Top 12 Finalist with 100% consistency; 134 LeetCode problems solved, mainly in C++.

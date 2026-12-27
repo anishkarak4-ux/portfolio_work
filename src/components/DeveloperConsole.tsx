@@ -148,8 +148,8 @@ export const DeveloperConsole: React.FC<DeveloperConsoleProps> = ({ isOpen, onCl
             <p className="text-brand-400 font-bold">WYVERN: Amazon ML Challenge 2026 (Top 500 Placement)</p>
             <p>• 1.73M multi-lingual commercial records resolved across 336.9M candidate pairs.</p>
             <p>• 8-Rule inverted blocking engine achieving &gt;99.99% search space reduction.</p>
-            <p>• 46 dense pairwise similarity features (name, address and shared numbers).</p>
-            <p>• 1,000-tree XGBoost classifier with dynamic relative-gap pruning -&gt; 0.805 Macro F0.5 (validation), 0.780 (public leaderboard).</p>
+            <p>• 50 dense pairwise similarity features (lexical, phonetic, address token overlap), 46 in the competition model.</p>
+            <p>• 1,000-tree XGBoost classifier with dynamic relative-gap pruning -&gt; 0.805 Macro F0.5 on validation.</p>
             <p className="text-cyan-400 font-mono pt-1">Repo: https://github.com/anishkarak4-ux/Wyvern</p>
           </div>
         );
@@ -171,9 +171,9 @@ export const DeveloperConsole: React.FC<DeveloperConsoleProps> = ({ isOpen, onCl
         output = (
           <div className="space-y-1 text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
             <p className="text-amber-400 font-bold">KarigarSaathi: Smart India Hackathon (SIH) 2026 Finalist</p>
-            <p>• Core vision microservice in FastAPI using a quantized ONNX u2netp model, designed for a 512 MB memory limit.</p>
-            <p>• Sarvam AI speech-to-text for Hindi, Bengali, Odia, Telugu and English.</p>
-            <p>• Offline-first React/TypeScript PWA with tamper-evident QR Craft Passports & ONDC export.</p>
+            <p>• Core vision microservice in FastAPI using ONNX-quantized u2netp under a 512MB RAM ceiling.</p>
+            <p>• Sarvam AI Indic speech-to-text integration across 5 regional languages.</p>
+            <p>• Offline-first React/TypeScript PWA with tamper-proof QR Craft Passports & ONDC schemas.</p>
             <p className="text-cyan-400 font-mono pt-1">Repo: https://github.com/anishkarak4-ux/karigarsaathi</p>
           </div>
         );

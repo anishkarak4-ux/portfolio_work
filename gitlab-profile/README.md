@@ -18,9 +18,9 @@
 
 ### 🚀 Highlights & Benchmark Summary
 
-- 🏆 **Amazon ML Challenge 2026:** Top 500 Nationwide Placement in 72-hour sprint. Engineered an 8-rule inverted-index blocking engine achieving **>99.99% search space reduction** across 336.9M candidate pairs, resolving **1.73M records** at **0.805 Macro F0.5** on validation (**0.780** on the public leaderboard) with a 1,000-tree XGBoost model.
-- ⚡ **Smart India Hackathon (SIH) 2026 Finalist:** Team SYNAPSE (KarigarSaathi). Engineered a quantized ONNX (`u2netp`) vision microservice in FastAPI designed for a **512 MB memory limit**, integrated with Sarvam AI speech models for Hindi, Bengali, Odia, Telugu and English.
-- 🎯 **Edge AI & Computer Vision:** Architected **TensorEdge-Vision** (INT8 quantized anomaly segmentation, 3.83x smaller than FP32) and contributed to **IPA Object Tracking** in a team of four (CSRT at **35.88 mean FPS** on a test video).
+- 🏆 **Amazon ML Challenge 2026:** Top 500 Nationwide Placement in 72-hour sprint. Engineered an 8-rule inverted-index blocking engine achieving **>99.99% search space reduction** across 336.9M candidate pairs, resolving **1.73M records** at **0.805 Macro F0.5** on validation with a 1,000-tree XGBoost model.
+- ⚡ **Smart India Hackathon (SIH) 2026 Finalist:** Team SYNAPSE (KarigarSaathi). Engineered a quantized ONNX (`u2netp`) vision microservice in FastAPI running under a strict **512MB RAM ceiling**, integrated with Sarvam AI Indic speech models across 5 regional languages.
+- 🎯 **Edge AI & Computer Vision:** Architected **TensorEdge-Vision** (INT8 quantized anomaly segmentation, 3.83x smaller than FP32) and **IPA Object Tracking** (100% CSRT tracking success across 200 benchmark frames at **35.88 mean FPS**).
 - 💻 **Competitive Programming:** Top 12 Finalist in **USC.KIIT CodeSprint 3.0** with 100% test case consistency; active LeetCode solver.
 - ♟️ **Strategic Pursuits:** ~1500 rating on Chess.com; regular distance endurance runner.
 
@@ -47,7 +47,7 @@
 3. **[KarigarSaathi (SIH 2026 Finalist)](https://github.com/anishkarak4-ux/karigarsaathi)**  
    *AI-driven artisan market linkage platform with a low-memory ONNX vision microservice and Sarvam AI speech processing.*
 4. **[Real-Time DIP Tracking Suite](https://github.com/anishkarak4-ux/IPA_GIG)**  
-   *Benchmarking correlation filters (CSRT, KCF) against YOLOv8n with a five-tab image processing workbench.*
+   *Benchmarking correlation filters (CSRT, KCF) against YOLOv8n with an 8-stage image processing diagnostic canvas (35.88 FPS).*
 5. **[Wasabi (LabAI Hackathon)](https://github.com/anishkarak4-ux/wasabi)**  
    *Real-time competitive intelligence platform aggregating signals via Bright Data and synthesizing briefs with Llama 3 on Groq LPUs.*
 

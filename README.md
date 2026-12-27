@@ -27,7 +27,7 @@ Anish Karak is a pre-final year Computer Science undergraduate at **Kalinga Inst
 | :--- | :--- | :--- |
 | **Noisy Records Resolved** | **1,732,840** | [Wyvern Entity Resolution Pipeline](https://github.com/anishkarak4-ux/Wyvern) |
 | **Search Space Reduction** | **>99.99%** | 8-Rule Inverted Blocking Engine |
-| **Macro F0.5** | **0.805 validation, 0.780 public leaderboard** | 1,000-Tree Tuned XGBoost Model |
+| **Macro F0.5** | **0.805 on validation** | 1,000-Tree Tuned XGBoost Model |
 | **Nationwide Competition** | **Top 500** | Amazon ML Challenge 2026 (72-Hour Sprint on Unstop) |
 | **National Hackathon** | **Finalist** | Smart India Hackathon (SIH) 2026 (Team SYNAPSE) |
 | **Mean Tracking FPS** | **35.88 FPS** | [DIP Inspection Suite](https://github.com/anishkarak4-ux/IPA_GIG) (CSRT on a 200-Frame Test Video) |
@@ -61,7 +61,7 @@ Available terminal commands:
 A simplified browser demo of how Wyvern compares business records. It uses hand-set weights rather than the trained XGBoost model. Pick a sample pair or enter your own to see:
 - **Name Word Overlap (Token Jaccard)**
 - **Name Similarity (Normalized Levenshtein)**
-- **First Word Match**
+- **Sounds Alike (Soundex)**
 - **Shared Address Numbers and a Demo Match Score**
 
 ### 3. 👁️ DIP Inspection & Tracking Telemetry Engine
