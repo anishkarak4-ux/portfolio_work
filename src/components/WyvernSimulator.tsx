@@ -74,6 +74,30 @@ function normalizeName(s: string): string {
     .join(' ');
 }
 
+const SOUNDEX_CODES: Record<string, string> = {
+  b: '1', f: '1', p: '1', v: '1',
+  c: '2', g: '2', j: '2', k: '2', q: '2', s: '2', x: '2', z: '2',
+  d: '3', t: '3',
+  l: '4',
+  m: '5', n: '5',
+  r: '6'
+};
+
+// Words that sound alike share a code, such as "harbor" and "harbour" (H616)
+function soundex(word: string): string {
+  const letters = word.toLowerCase().replace(/[^a-z]/g, '');
+  if (!letters) return '';
+  let code = letters[0].toUpperCase();
+  let previous = SOUNDEX_CODES[letters[0]] ?? '';
+  for (const letter of letters.slice(1)) {
+    const digit = SOUNDEX_CODES[letter] ?? '';
+    if (digit && digit !== previous) code += digit;
+    if (code.length === 4) break;
+    if (letter !== 'h' && letter !== 'w') previous = digit;
+  }
+  return code.padEnd(4, '0');
+}
+
 // Share of address numbers (3+ digits) found in both records
 function sharedNumberRatio(a: string, b: string): number {
   const n1 = new Set(a.match(/\d{3,}/g) ?? []);
@@ -114,16 +138,17 @@ export const WyvernSimulator: React.FC = () => {
     const jaccard = hasNames ? tokenJaccard(a, b) : 0;
     const maxLen = Math.max(a.length, b.length);
     const levRatio = hasNames ? (maxLen - levenshteinDistance(a, b)) / maxLen : 0;
-    const firstWordMatch = hasNames && a.split(' ')[0] === b.split(' ')[0];
+    const codeA = soundex(a.split(' ')[0]);
+    const soundsAlike = hasNames && codeA !== '' && codeA === soundex(b.split(' ')[0]);
     const sharedNumbers = sharedNumberRatio(addressA, addressB);
 
     // Hand-set weights for this demo. The real project uses a trained XGBoost model.
-    const score = jaccard * 0.15 + levRatio * 0.4 + (firstWordMatch ? 0.05 : 0) + sharedNumbers * 0.4;
+    const score = jaccard * 0.15 + levRatio * 0.4 + (soundsAlike ? 0.05 : 0) + sharedNumbers * 0.4;
 
     return {
       jaccard: (jaccard * 100).toFixed(1),
       levRatio: (levRatio * 100).toFixed(1),
-      firstWordMatch,
+      soundsAlike,
       sharedNumbers: (sharedNumbers * 100).toFixed(0),
       score: (score * 100).toFixed(1),
       isMatch: score >= 0.65
@@ -144,7 +169,7 @@ export const WyvernSimulator: React.FC = () => {
             </h3>
           </div>
           <p className="text-xs text-slate-400 font-mono mt-1">
-            Simplified browser demo using 4 of the project's 46 matching features
+            Simplified browser demo using 4 of the project's 50 matching features
           </p>
         </div>
 
@@ -244,9 +269,9 @@ export const WyvernSimulator: React.FC = () => {
             <span className="text-lg font-bold text-white font-mono">{metrics.sharedNumbers}%</span>
           </div>
           <div className="bg-slate-950/80 p-3 rounded-lg border border-slate-800/80">
-            <span className="text-[11px] font-mono text-slate-400 block">First Word</span>
-            <span className={`text-lg font-bold font-mono ${metrics.firstWordMatch ? 'text-emerald-400' : 'text-rose-400'}`}>
-              {metrics.firstWordMatch ? 'MATCH' : 'MISMATCH'}
+            <span className="text-[11px] font-mono text-slate-400 block">Sounds Alike (Soundex)</span>
+            <span className={`text-lg font-bold font-mono ${metrics.soundsAlike ? 'text-emerald-400' : 'text-rose-400'}`}>
+              {metrics.soundsAlike ? 'MATCH' : 'MISMATCH'}
             </span>
           </div>
         </div>

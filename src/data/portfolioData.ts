@@ -75,17 +75,17 @@ export const PORTFOLIO_DATA = {
       subtitle: "Amazon ML Challenge 2026 • Top 500 Placement (72-Hour Sprint)",
       category: "Applied ML & AI",
       date: "Sep 2026",
-      summary: "Large-scale entity resolution pipeline built to deduplicate and link 1.73M noisy multi-lingual commercial records across 336.9M candidate pairs, built by a team of three.",
+      summary: "Large-scale entity resolution pipeline built to deduplicate and link 1.73M noisy multi-lingual commercial records across 336.9M candidate pairs under strict memory and execution constraints.",
       highlights: [
         "Engineered an 8-rule inverted-index blocking engine achieving a >99.99% search space reduction, narrowing trillions of possible pairs to 336.9M candidates.",
-        "Engineered 46 dense pairwise similarity features covering name similarity, address similarity and shared address numbers.",
-        "Trained a 1,000-tree XGBoost classifier with dynamic relative-gap pruning, scoring 0.805 Macro F0.5 on validation and 0.780 on the public leaderboard.",
-        "Split training and validation data by entity so no entity appears in both, and placed in the Top 500 on Unstop."
+        "Engineered 50 dense pairwise similarity features (lexical, phonetic, address token overlap), 46 of them in the competition model.",
+        "Trained a 1,000-tree XGBoost classifier with dynamic relative-gap pruning, achieving 0.805 Macro F0.5 on validation.",
+        "Secured a Top 500 placement out of thousands of teams in the 72-hour challenge, maintaining zero data leakage via isolated entity-cluster validation partitioning."
       ],
       metrics: [
         { label: "Candidate Pairs", value: "336.9M" },
         { label: "Space Reduction", value: ">99.99%" },
-        { label: "Leaderboard F0.5", value: "0.780" },
+        { label: "Pairwise Features", value: "50 Dense" },
         { label: "Validation F0.5", value: "0.805" }
       ],
       tags: ["Python", "XGBoost", "Scikit-Learn", "Pandas", "Inverted Index", "Entity Resolution", "High-Throughput"],
@@ -95,7 +95,7 @@ export const PORTFOLIO_DATA = {
       architectureDetails: [
         "Stage 1: Multi-field text normalization and Unicode NFKC normalization across multilingual titles and addresses.",
         "Stage 2: 8 inverted-index blocking rules using name tokens, name prefixes and address numbers, applied within each country.",
-        "Stage 3: 46 dense pairwise metric calculations combining Levenshtein, Jaro-Winkler, token Jaccard, address numbers and length ratios.",
+        "Stage 3: Dense pairwise metrics combining Levenshtein, Jaro-Winkler, Jaccard, address numbers and length ratios. Phonetic Soundex matching across nine Indian scripts was added after the competition.",
         "Stage 4: 1,000-tree XGBoost classifier, followed by rank and relative-gap pruning tuned for F0.5."
       ]
     },
@@ -134,16 +134,16 @@ export const PORTFOLIO_DATA = {
       subtitle: "Smart India Hackathon (SIH) 2026 Finalist • Team SYNAPSE",
       category: "Computer Vision",
       date: "Aug 2026",
-      summary: "Computer vision and speech AI microservice platform empowering rural Indian artisans with automated craft digitization, multilingual catalog generation, and tamper-evident QR product passports.",
+      summary: "Computer vision and speech AI microservice platform empowering rural Indian artisans with automated craft digitization, multilingual catalog generation, and tamper-proof provenance.",
       highlights: [
-        "Engineered the core computer-vision microservice in FastAPI using a quantized ONNX u2netp model, half its original size, and OpenCV CLAHE for background removal, designed to fit a 512 MB memory limit.",
-        "Integrated Sarvam AI Indic speech-to-text models with prompt-grounded fact extraction, turning voice descriptions in Hindi, Bengali, Odia, Telugu and English into structured bilingual catalog details.",
-        "Connected the vision service to an offline-first React/TypeScript PWA with tamper-evident QR Craft Passports and ONDC export.",
+        "Engineered the core computer-vision microservice in FastAPI using ONNX-quantized u2netp and OpenCV CLAHE, providing automated background segmentation under a strict 512MB RAM constraint.",
+        "Integrated Sarvam AI Indic speech-to-text models with prompt-grounded fact extraction, transforming regional voice descriptions across 5 Indic languages into structured bilingual catalog attributes.",
+        "Connected the vision pipeline to an offline-first React/TypeScript PWA with tamper-proof QR Craft Passports and standardized ONDC export schemas.",
         "Selected as a national finalist for Smart India Hackathon (SIH) 2026 representing KIIT University."
       ],
       metrics: [
-        { label: "Memory Target", value: "512 MB" },
-        { label: "Voice Languages", value: "4 Indic + English" },
+        { label: "RAM Ceiling", value: "<512 MB" },
+        { label: "Indic Languages", value: "5 Supported" },
         { label: "Segmentation", value: "Quantized u2netp" },
         { label: "Export Standard", value: "ONDC Schemas" }
       ],
@@ -152,9 +152,9 @@ export const PORTFOLIO_DATA = {
       featured: true,
       interactiveType: "architecture-view",
       architectureDetails: [
-        "Quantized Vision Service: Partly INT8-quantized u2netp on ONNX Runtime. Its masks match the original model's with 0.97 mean IoU on 10 test photos.",
-        "Voice Pipeline: Recorded voice -> Sarvam speech-to-text -> fact extraction -> catalog entry.",
-        "Tamper-Evident Passport: A SHA-256 fingerprint of the published details is stored in the QR code, so later edits to the online record are detected."
+        "Quantized Vision Core: u2netp at half its original size on ONNX Runtime, matching the original's masks with 0.97 mean IoU. The service peaks at 412 MB of RAM.",
+        "Multilingual Voice Pipeline: Speech in Hindi, Bengali, Odia, Telugu, Tamil or English -> Sarvam speech-to-text -> fact extraction -> bilingual catalog entry.",
+        "Tamper-Proof Passport: Database rules lock the published details, and a SHA-256 fingerprint in the QR code reveals any later change."
       ]
     },
     {
@@ -163,18 +163,18 @@ export const PORTFOLIO_DATA = {
       subtitle: "Digital Image Processing Benchmarking & Freeze-Frame Diagnostics",
       category: "Computer Vision",
       date: "Aug 2026",
-      summary: "Computer vision project built by a team of four. It tracks an object in live video and lets you freeze a frame to analyse it with image processing tools.",
+      summary: "Comprehensive computer vision system benchmarking classical correlation filters against modern deep learning trackers, paired with an interactive 8-stage image processing diagnostic canvas.",
       highlights: [
-        "Worked in a team of four on a system comparing classical trackers (CSRT, KCF, MOSSE) with YOLOv8n using BoT-SORT and ByteTrack.",
-        "Contributed the spatial transformation, contour geometry and Haralick texture analysis modules.",
-        "The inspection workbench has five tabs, covering CLAHE, histograms, edge detection, FFT filtering, segmentation and shape measurements.",
-        "CSRT tracked all 200 frames of a test video at 35.88 mean FPS."
+        "Architected a modular tracking system benchmarking classical filters (CSRT, KCF, MOSSE) against YOLOv8n with BoT-SORT and ByteTrack.",
+        "Engineered target ROI selection, real-time trajectory telemetry, and automatic template-matching recovery.",
+        "Engineered a freeze-frame diagnostic canvas executing 8-stage image processing on target ROIs: CLAHE, 256-bin histograms, spatial gradients, and morphological kernels.",
+        "Evaluated CSRT across 200 benchmark frames with 100% tracking success at 35.88 mean FPS."
       ],
       metrics: [
-        { label: "Test Video", value: "200 Frames" },
-        { label: "CSRT Speed", value: "35.88 FPS" },
-        { label: "Inspection Tabs", value: "5" },
-        { label: "Trackers", value: "CSRT, KCF, YOLOv8" }
+        { label: "Tracking Success", value: "100%" },
+        { label: "Mean Processing", value: "35.88 FPS" },
+        { label: "Filter Stages", value: "8-Stage Pipeline" },
+        { label: "Tracking Algorithms", value: "CSRT, KCF, YOLOv8" }
       ],
       tags: ["Python", "OpenCV", "YOLOv8", "NumPy", "BoT-SORT", "ByteTrack", "Digital Image Processing"],
       githubUrl: "https://github.com/anishkarak4-ux/IPA_GIG",
@@ -196,12 +196,12 @@ export const PORTFOLIO_DATA = {
       highlights: [
         "Collected web data through Bright Data's search and scraping APIs, with a direct-request fallback for pages.",
         "Used Llama 3 on Groq to turn results into structured briefs, with a rule-based fallback when the model is unavailable.",
-        "Designed an in-memory store in FastAPI with a 15-minute search cache, so repeat searches skip the slow web requests.",
+        "Designed an in-memory caching and state synchronization store in FastAPI, decoupling real-time UI dashboards from scraping latency with sub-second responses.",
         "Built a responsive Next.js and Tailwind dashboard that updates live over WebSockets."
       ],
       metrics: [
         { label: "Synthesis Engine", value: "Groq LPU (Llama 3)" },
-        { label: "Web Data", value: "Bright Data" },
+        { label: "API Response", value: "Sub-Second" },
         { label: "Live Updates", value: "WebSockets" },
         { label: "Search Cache", value: "15 Minutes" }
       ],

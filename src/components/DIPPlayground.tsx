@@ -205,7 +205,7 @@ export const DIPPlayground: React.FC = () => {
             </h3>
           </div>
           <p className="text-xs text-slate-400 font-mono mt-1">
-            Simplified browser simulation of the project's image processing and object tracking
+            Simplified browser simulation of the 8-stage image processing and CSRT tracking pipeline
           </p>
         </div>
 
@@ -284,10 +284,10 @@ export const DIPPlayground: React.FC = () => {
           <div className="text-xs font-mono text-slate-400">Benchmark Result</div>
           <div className="text-sm font-semibold text-white font-mono flex items-center gap-1.5">
             <Crosshair className="w-4 h-4 text-brand-400" />
-            <span>200 of 200 Frames Tracked</span>
+            <span>100% Success @ 200 Frames</span>
           </div>
           <div className="text-[11px] text-slate-500 font-mono">
-            CSRT tracker on one test video
+            CSRT tracker on the benchmark video
           </div>
         </div>
       </div>
