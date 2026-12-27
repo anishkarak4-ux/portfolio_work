@@ -9,7 +9,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-Production%20Microservice-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
-**Official engineering portfolio, live algorithmic sandboxes, and verified systems specifications of Anish Karak.**  
+**Official engineering portfolio, interactive demos, and project details of Anish Karak.**  
 *B.Tech in Computer Science and Engineering @ KIIT (9.24 CGPA) • Class of 2028 (Pre-Final Year / 5th Sem)*
 
 [Live Portfolio Demo](https://anishkarak4-ux.github.io/portfolio_work/) • [Download Resume](https://raw.githubusercontent.com/anishkarak4-ux/portfolio_work/main/public/assets/ANISH_RESUME.pdf) • [LinkedIn](https://linkedin.com/in/anish-karak-182661336) • [Email Contact](mailto:anishkarak4@gmail.com)
@@ -27,10 +27,10 @@ Anish Karak is a pre-final year Computer Science undergraduate at **Kalinga Inst
 | :--- | :--- | :--- |
 | **Noisy Records Resolved** | **1,732,840** | [Wyvern Entity Resolution Pipeline](https://github.com/anishkarak4-ux/Wyvern) |
 | **Search Space Reduction** | **>99.99%** | 8-Rule Inverted Blocking Engine |
-| **Macro F0.5 Validation** | **0.805** | 1,000-Tree Tuned XGBoost Model |
+| **Macro F0.5** | **0.805 validation, 0.780 public leaderboard** | 1,000-Tree Tuned XGBoost Model |
 | **Nationwide Competition** | **Top 500** | Amazon ML Challenge 2026 (72-Hour Sprint on Unstop) |
 | **National Hackathon** | **Finalist** | Smart India Hackathon (SIH) 2026 (Team SYNAPSE) |
-| **Mean Tracking FPS** | **35.88 FPS** | [DIP Inspection Suite](https://github.com/anishkarak4-ux/IPA_GIG) (CSRT 100% Tracking Benchmark) |
+| **Mean Tracking FPS** | **35.88 FPS** | [DIP Inspection Suite](https://github.com/anishkarak4-ux/IPA_GIG) (CSRT on a 200-Frame Test Video) |
 | **Edge Model Compression** | **3.83x** | [TensorEdge-Vision](https://github.com/anishkarak4-ux/tensoredge-vision) (INT8 Quantized TFLite) |
 | **Automated Tests** | **23 / 23 Pass** | TensorEdge-Vision PyTest Suite with GitHub Actions CI |
 | **Algorithmic Contest** | **Top 12 Finalist** | USC.KIIT CodeSprint 3.0 (100% Consistency) |
@@ -52,17 +52,17 @@ Available terminal commands:
 - `tensoredge`: Deep dive into quantized edge defect segmentation.
 - `karigar`: Deep dive into Smart India Hackathon 2026 finalist architecture.
 - `academics`: KIIT university standing & coursework breakdown.
-- `metrics`: Verified benchmark scores.
+- `metrics`: Benchmark scores.
 - `resume`: Launch resume modal & PDF download.
 - `contact`: Direct outreach channels (Email, Phone, WhatsApp, LinkedIn).
 - `clear` / `exit`: Terminal management.
 
-### 2. 🧪 Wyvern Entity Resolution Sandbox
-An interactive, browser-executed simulator demonstrating how Wyvern tackles the multi-million entity matching problem. Select noisy commercial product record pairs or enter custom strings to compute:
-- **Token Jaccard Similarity**
-- **Levenshtein Distance & Normalized Ratio**
-- **Phonetic Soundex Match Verification**
-- **Weighted XGBoost Confidence Probability**
+### 2. 🧪 Wyvern Entity Matching Demo
+A simplified browser demo of how Wyvern compares business records. It uses hand-set weights rather than the trained XGBoost model. Pick a sample pair or enter your own to see:
+- **Name Word Overlap (Token Jaccard)**
+- **Name Similarity (Normalized Levenshtein)**
+- **First Word Match**
+- **Shared Address Numbers and a Demo Match Score**
 
 ### 3. 👁️ DIP Inspection & Tracking Telemetry Engine
 A high-performance HTML5 canvas simulator reproducing the freeze-frame diagnostic pipeline and telemetry loop benchmarked in Anish's DIP project:
@@ -72,7 +72,7 @@ A high-performance HTML5 canvas simulator reproducing the freeze-frame diagnosti
 - **Adaptive Binary Threshold Masking**.
 
 ### 4. 📐 System Architecture Specifications
-Click **"Architecture Spec"** on any project to inspect detailed multi-stage data pipelines, memory ceilings (e.g. 512MB RAM in KarigarSaathi), quantization trade-offs, and design rationale.
+Click **"Architecture Spec"** on any project to inspect detailed multi-stage data pipelines, memory limits (e.g. 512 MB for KarigarSaathi), quantization trade-offs, and design rationale.
 
 ### 5. 📄 Resume Modal
 View the compiled PDF directly in-browser, download `ANISH_RESUME.pdf`, or copy the clean, ATS-optimized plain text version with one click.
@@ -98,7 +98,7 @@ portfolio_work/
 ├── src/
 │   ├── components/
 │   │   ├── Navbar.tsx          # Frosted glass responsive header
-│   │   ├── Hero.tsx            # Hero banner, verified stats, CTA controls
+│   │   ├── Hero.tsx            # Hero banner, stats, CTA controls
 │   │   ├── DeveloperConsole.tsx # Interactive Ctrl+K terminal modal
 │   │   ├── ProjectsSection.tsx # Filterable project showcase & search
 │   │   ├── ArchitectureModal.tsx # Multi-stage system pipeline specification

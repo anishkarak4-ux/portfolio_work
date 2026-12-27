@@ -69,7 +69,7 @@ export function App() {
         }}
       />
 
-      {/* Official Audited Resume Viewer Modal */}
+      {/* Resume Viewer Modal */}
       <ResumeModal
         isOpen={isResumeOpen}
         onClose={() => setIsResumeOpen(false)}

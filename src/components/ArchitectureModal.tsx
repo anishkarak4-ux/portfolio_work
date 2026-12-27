@@ -70,7 +70,7 @@ export const ArchitectureModal: React.FC<ArchitectureModalProps> = ({ project, o
           {/* Core Engineering Highlights */}
           <div className="space-y-2">
             <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400">
-              Verified Implementation Highlights
+              Implementation Highlights
             </h4>
             <ul className="space-y-2">
               {project.highlights.map((h, idx) => (

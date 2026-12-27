@@ -65,7 +65,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Tier */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-[11px] text-slate-500">
           <div>
-            © {new Date().getFullYear()} {PORTFOLIO_DATA.personal.name}. All verified engineering metrics and source code licensed under MIT.
+            © {new Date().getFullYear()} {PORTFOLIO_DATA.personal.name}. Source code licensed under MIT.
           </div>
           <div className="flex items-center gap-1.5">
             <span>Built with React, TypeScript, Tailwind & Vite</span>

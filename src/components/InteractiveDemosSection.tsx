@@ -18,7 +18,7 @@ export const InteractiveDemosSection: React.FC = () => {
             Test My Algorithms Live in Your Browser
           </h2>
           <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
-            Directly test the mathematical and image processing engines engineered for the Amazon ML Challenge and Computer Vision Inspection projects.
+            Try simplified browser versions of the ideas behind the Amazon ML Challenge and computer vision inspection projects.
           </p>
         </div>
 
